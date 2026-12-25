@@ -73,6 +73,34 @@
       "lastModified": "2026-12-25"
     },
     {
+      "path": "/audio-drift-calculator-formula/",
+      "contentKey": "audio-drift-calculator-formula",
+      "title": "Audio Drift Calculator Formula — How to Calculate Audio Sync Drift by Hand",
+      "description": "The audio drift formula explained: drift percentage = (timestamp difference ÷ real elapsed time) × 100, converted to ppm drift and a resample ratio, with a worked 720 ms over 30 minutes example you can check in the calculator.",
+      "index": true,
+      "canonical": "/audio-drift-calculator-formula/",
+      "navLabel": "Drift Formula",
+      "role": "guide",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/audio-drift-calculator-formula/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": null,
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-25"
+    },
+    {
       "path": "/privacy/",
       "contentKey": "privacy",
       "title": "Privacy Policy – Audio Drift Calculator",
@@ -848,6 +876,15 @@
         {
           "label": "Audio Drift Calculator",
           "href": "/"
+        }
+      ]
+    },
+    {
+      "title": "Guides",
+      "links": [
+        {
+          "label": "Audio Drift Formula",
+          "href": "/audio-drift-calculator-formula/"
         }
       ]
     },
