@@ -24,7 +24,8 @@ type SectionLike = {
 function OffsetFigure() {
   return (
     <figure className="adc-figure" aria-label="Diagram: the sync offset measured at two claps, and the drift that grows between them">
-      <svg viewBox="0 0 320 170" role="img" focusable="false">
+      <svg viewBox="0 0 320 170" role="img" focusable="false" aria-labelledby="adc-figure-title" aria-label="Diagram: the sync offset measured at two claps, and the drift that grows between them">
+        <title id="adc-figure-title">The sync offset measured at two claps, and the drift that grows between them</title>
         <line x1="16" y1="30" x2="304" y2="30" className="adc-figure-line" />
         <line x1="16" y1="140" x2="304" y2="140" className="adc-figure-line" />
         <text x="16" y="20" className="adc-figure-text">Clap 1 — align the tracks</text>

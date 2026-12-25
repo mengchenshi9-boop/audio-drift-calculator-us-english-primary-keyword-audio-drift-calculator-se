@@ -71,7 +71,7 @@
   stroke: var(--accent);
 }
 .adc-figure-text {
-  fill: var(--text-muted);
+  fill: #999999;
   font-size: 11px;
 }
 .adc-figure-gap-label {
