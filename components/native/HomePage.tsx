@@ -5,7 +5,7 @@
 import { HeroTool, Section, Points, Faq, Closing, type Point } from "@/components/Layout";
 import type { NativeRouteProps } from "./registry";
 import DriftCalculator from "./DriftCalculator";
-import { RichText } from "./doc";
+import { RichText, DocTable } from "./doc";
 import { uiStringsFor } from "@/lib/ui-strings";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 
@@ -17,6 +17,7 @@ type SectionLike = {
   steps?: readonly { title: string; body: string }[];
   items?: readonly { title: string; body: string }[];
   faq?: readonly { question: string; answer: string }[];
+  table?: { caption?: string; columns: string[]; rows: { cells: string[] }[] };
 };
 
 /** A drawn-in-code figure for "How to measure a sync offset": two claps on a
@@ -54,6 +55,7 @@ export default function HomePage({ content, config }: NativeRouteProps) {
         {section.body ? <RichText text={section.body} id={section.id} /> : null}
         {items.length ? <Points items={items} ordered={Boolean(section.steps)} /> : null}
         {section.faq?.length ? <Faq items={section.faq} /> : null}
+        {section.table ? <DocTable table={section.table} id={section.id} /> : null}
       </Section>
     );
   };

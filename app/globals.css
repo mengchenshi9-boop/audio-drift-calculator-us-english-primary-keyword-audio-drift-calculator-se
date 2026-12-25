@@ -83,3 +83,16 @@
   font-size: 0.875rem;
   color: var(--text-muted);
 }
+
+/* Advisory reading rhythm: the kit's 80ch "0"-width measure still fits about
+   100 proportional characters a line at 1440px; 62ch keeps prose under ~90. */
+.ss-flow > p { max-inline-size: 62ch; }
+.ss-head .ss-lead { text-wrap: balance; max-inline-size: 62ch; }
+
+/* Owner note: number-field border was near-invisible (1.39:1 against #18262f);
+   WCAG 1.4.11 needs 3:1 on a field's edge. */
+.ss-tool input.ss-input.adc-input {
+  border: 1px solid #7b8f9d;
+  background-color: #1f303b;
+  color: #f2f6f8;
+}

@@ -38,7 +38,26 @@ export function RichText({ text, id }: { text: string; id: string }) {
   );
 }
 
-export type DocSection = { id: string; title: string; body: string };
+/** A copy table rendered in the layout kit's scroll frame. */
+export function DocTable({ table, id }: { table: { caption?: string; columns: string[]; rows: { cells: string[] }[] }; id: string }) {
+  return (
+    <div className="ss-scroll">
+      <table>
+        {table.caption ? <caption>{table.caption}</caption> : null}
+        <thead>
+          <tr>{table.columns.map((column, index) => <th key={index} scope="col">{column}</th>)}</tr>
+        </thead>
+        <tbody>
+          {table.rows.map((row, rowIndex) => (
+            <tr key={rowIndex}>{row.cells.map((cell, index) => <td key={index}>{inlineText(cell, `${id}-t${rowIndex}-${index}`)}</td>)}</tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+export type DocSection = { id: string; title: string; body: string; table?: { caption?: string; columns: string[]; rows: { cells: string[] }[] } };
 
 /** The document's sections in the order the content lists them. */
 export function DocSections({ sections }: { sections: readonly DocSection[] }) {
@@ -48,6 +67,7 @@ export function DocSections({ sections }: { sections: readonly DocSection[] }) {
         <Fragment key={section.id}>
           <Section id={section.id} title={section.title}>
             <RichText text={section.body} id={section.id} />
+            {section.table ? <DocTable table={section.table} id={section.id} /> : null}
           </Section>
         </Fragment>
       ))}

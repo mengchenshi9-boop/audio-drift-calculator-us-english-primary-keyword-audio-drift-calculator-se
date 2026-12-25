@@ -137,7 +137,19 @@
           "title": "Fixed offset",
           "body": "One measurement, applied once: move the whole track by the measured milliseconds, in the direction the sign shows. A fixed offset does not grow, so no rate correction applies."
         }
-      ]
+      ],
+      "table": {
+        "caption": "Every quantity in one place, on the worked example (720 ms over 30 minutes)",
+        "columns": ["Quantity", "Formula", "Worked example"],
+        "rows": [
+          { "cells": ["Retime percentage", "100 + (end − start) ÷ (minutes × 60,000) × 100", "100 + 720 ÷ 1,800,000 × 100 = 100.04%"] },
+          { "cells": ["Drift per minute", "(end − start) ÷ minutes", "720 ÷ 30 = 24 ms"] },
+          { "cells": ["Clock mismatch", "drift per minute ÷ 60,000", "24 ÷ 60,000 ≈ 400 ppm"] },
+          { "cells": ["Resample ratio", "recorded rate ÷ true rate", "48.048 ÷ 48 = 1.001"] },
+          { "cells": ["Fixed offset", "one measurement, no formula", "shift the whole track by the measured milliseconds"] }
+        ],
+        "lastCheckedAt": "2026-12-25"
+      }
     },
     {
       "id": "ffmpeg-next-step",

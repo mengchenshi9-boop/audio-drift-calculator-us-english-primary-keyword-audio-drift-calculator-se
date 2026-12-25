@@ -129,9 +129,9 @@ export default function DriftCalculator({ strings, id }: { strings: Strings; id:
       </fieldset>
       {mode === "claps" ? (
         <Fields>
-          {numberField(strings.firstClap, firstOffset, setFirstOffset, strings.milliseconds, "adc-first")}
-          {numberField(strings.secondClap, secondOffset, setSecondOffset, strings.milliseconds, "adc-second")}
-          {numberField(strings.minutes, minutes, setMinutes, strings.minutesUnit, "adc-minutes")}
+          {numberField(strings.firstClap, firstOffset, setFirstOffset, strings.milliseconds, "start_offset_ms")}
+          {numberField(strings.secondClap, secondOffset, setSecondOffset, strings.milliseconds, "end_offset_ms")}
+          {numberField(strings.minutes, minutes, setMinutes, strings.minutesUnit, "minutes")}
         </Fields>
       ) : mode === "offset" ? (
         <Fields>
