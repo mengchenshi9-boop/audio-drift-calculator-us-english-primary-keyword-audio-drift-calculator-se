@@ -146,6 +146,7 @@ export default function DriftCalculator({ strings, id }: { strings: Strings; id:
       <PrimaryAction
         type="button"
         disabled={!ready}
+        data-jtbd-action="Two-clap drift correction"
         hint={strings.calculateNotReady}
         className="adc-calculate"
         onClick={run}
@@ -165,7 +166,7 @@ export default function DriftCalculator({ strings, id }: { strings: Strings; id:
         <button type="button" className="ss-secondary adc-switch" onClick={() => setMode("offset")}>{strings.zeroDriftSwitch}</button>
       </div>
     ) : mode === "claps" && retime !== null ? (
-      <div className="adc-result" data-state="result">
+      <div className="adc-result" data-state="result" data-tool-output="">
         <div className="adc-hero-figure">
           <span className="adc-figure-value">{fmt(retime, 4)}%</span>
           <span className="adc-figure-label">{strings.retime}</span>
@@ -186,7 +187,7 @@ export default function DriftCalculator({ strings, id }: { strings: Strings; id:
         ) : null}
       </div>
     ) : mode === "offset" && shiftMs !== null ? (
-      <div className="adc-result" data-state="result">
+      <div className="adc-result" data-state="result" data-tool-output="">
         <div className="adc-hero-figure">
           <span className="adc-figure-value">{fmt(Math.abs(shiftMs), 0)} {strings.milliseconds} {shiftMs >= 0 ? strings.directionEarlier : strings.directionLater}</span>
           <span className="adc-figure-label">{strings.shift}</span>
@@ -197,7 +198,7 @@ export default function DriftCalculator({ strings, id }: { strings: Strings; id:
         <p className="adc-help">{strings.shiftHelp}</p>
       </div>
     ) : ratePpm !== null ? (
-      <div className="adc-result" data-state="result">
+      <div className="adc-result" data-state="result" data-tool-output="">
         <div className="adc-hero-figure">
           <span className="adc-figure-value">{fmt(ratePpm, 0)} ppm</span>
           <span className="adc-figure-label">{strings.clockMismatch}</span>

@@ -43,3 +43,43 @@
   --radius-panel: var(--radius);
   --radius-control: var(--radius-control);
 }
+
+/* The drawn-in-code figure beside the "How to measure a sync offset" steps. */
+.adc-figure {
+  margin: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+  padding: 1rem;
+  background: var(--surface);
+}
+.adc-figure svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.adc-figure-line {
+  stroke: var(--line);
+  stroke-width: 1.5;
+}
+.adc-figure-wave {
+  stroke: var(--accent);
+  stroke-width: 2;
+  fill: none;
+}
+.adc-figure-gap {
+  fill: color-mix(in srgb, var(--accent) 15%, transparent);
+  stroke: var(--accent);
+}
+.adc-figure-text {
+  fill: var(--text-muted);
+  font-size: 11px;
+}
+.adc-figure-gap-label {
+  fill: var(--accent-ink);
+  font-weight: 600;
+}
+.adc-figure-caption {
+  margin-top: 0.75rem;
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}

@@ -19,6 +19,29 @@ type SectionLike = {
   faq?: readonly { question: string; answer: string }[];
 };
 
+/** A drawn-in-code figure for "How to measure a sync offset": two claps on a
+    timeline and the small drift gap that grows between them. */
+function OffsetFigure() {
+  return (
+    <figure className="adc-figure" aria-label="Diagram: the sync offset measured at two claps, and the drift that grows between them">
+      <svg viewBox="0 0 320 170" role="img" focusable="false">
+        <line x1="16" y1="30" x2="304" y2="30" className="adc-figure-line" />
+        <line x1="16" y1="140" x2="304" y2="140" className="adc-figure-line" />
+        <text x="16" y="20" className="adc-figure-text">Clap 1 — align the tracks</text>
+        <text x="16" y="160" className="adc-figure-text">Clap 2 — measure the gap</text>
+        <path d="M64 30 L64 22 L84 22 L84 38 L104 38 L104 22 L124 22 L124 30" className="adc-figure-wave" />
+        <path d="M64 140 L64 132 L84 132 L84 148 L104 148 L104 132 L124 132 L124 140" className="adc-figure-wave" />
+        <line x1="124" y1="52" x2="124" y2="118" className="adc-figure-line" />
+        <rect x="124" y="76" width="76" height="18" rx="4" className="adc-figure-gap" />
+        <text x="132" y="89" className="adc-figure-text adc-figure-gap-label">drift</text>
+        <path d="M132 140 L204 140" className="adc-figure-wave" />
+        <text x="214" y="144" className="adc-figure-text">later</text>
+      </svg>
+      <figcaption className="adc-figure-caption">The offset you type twice; the drift is the difference between the two.</figcaption>
+    </figure>
+  );
+}
+
 export default function HomePage({ content, config }: NativeRouteProps) {
   const strings = uiStringsFor(config.language);
   const sections = (content.sections ?? []) as readonly SectionLike[];
@@ -26,7 +49,7 @@ export default function HomePage({ content, config }: NativeRouteProps) {
   const renderSection = (section: SectionLike) => {
     const items: readonly Point[] = section.steps ?? section.items ?? [];
     return (
-      <Section key={section.id} id={section.id} title={section.title} lead={section.lead}>
+      <Section key={section.id} id={section.id} title={section.title} lead={section.lead} aside={section.id === "how-to-measure" ? <OffsetFigure /> : undefined}>
         {section.body ? <RichText text={section.body} id={section.id} /> : null}
         {items.length ? <Points items={items} ordered={Boolean(section.steps)} /> : null}
         {section.faq?.length ? <Faq items={section.faq} /> : null}
