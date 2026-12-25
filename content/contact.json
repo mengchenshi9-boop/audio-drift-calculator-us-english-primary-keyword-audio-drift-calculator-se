@@ -39,6 +39,11 @@
       "id": "form",
       "title": "Send a message",
       "body": "Use the form below. Include the inputs and the expected result for anything about a calculation, and you will hear back when the owner reads and acts on it."
+    },
+    {
+      "id": "next-step",
+      "title": "Next step: run the calculator",
+      "body": "Nothing here needs to wait on a reply: [open the Audio Drift Calculator](/), enter your clip length and the drift you measured, and the playback-rate correction is computed in your browser — no upload, no sign-up."
     }
   ],
   "schema": {
