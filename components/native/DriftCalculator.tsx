@@ -28,10 +28,10 @@ const fmt = (value: number, digits = 2) => {
 
 export default function DriftCalculator({ strings, id }: { strings: Strings; id: string }) {
   const [mode, setMode] = useState<Mode>("claps");
-  const [firstOffset, setFirstOffset] = useState("");
-  const [secondOffset, setSecondOffset] = useState("");
-  const [minutes, setMinutes] = useState("");
-  const [offset, setOffset] = useState("");
+  const [firstOffset, setFirstOffset] = useState("0");
+  const [secondOffset, setSecondOffset] = useState("720");
+  const [minutes, setMinutes] = useState("30");
+  const [offset, setOffset] = useState("0");
   const [frameRate, setFrameRate] = useState("24");
   const [cameraRate, setCameraRate] = useState("48000");
   const [recorderRate, setRecorderRate] = useState("");
