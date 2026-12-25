@@ -1,0 +1,53 @@
+{
+  "title": "Terms of Use – Audio Drift Calculator",
+  "description": "The terms for using Audio Drift Calculator: free browser use, results provided as-is, and the limits of what a drift calculation can promise for your own footage.",
+  "h1": "Terms of Use",
+  "heroText": "These terms govern your use of Audio Drift Calculator. By using the site you accept them. The tool is free, runs in your browser, and its results are aids you verify against your own footage before you retime anything.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "what-the-tool-does",
+      "title": "What the tool does",
+      "body": "Audio Drift Calculator is a numeric tool for audio that starts in sync and drifts out over a recording. You supply measurements you took yourself: the offset between two clap sync points, a waveform offset reading, or the clock rates of your camera and an external recorder. The tool returns a stretch factor, a fixed-offset shift, a resample ratio, and drift per minute. It changes nothing in your files; you apply the correction yourself in your editor, typically as an atempo filter change (atempo adjusts playback speed without shifting pitch) or a resample."
+    },
+    {
+      "id": "results-are-estimates",
+      "title": "Results are estimates, not verdicts",
+      "body": "A drift calculation is only as good as the measurements behind it. Clap peaks are easy to misread on a waveform, a clock drift is not always linear across a long take, and an offset that looks uniform may actually be a fixed shift or a different cut. Always check the corrected audio against the picture by ear before committing the change. The tool tells you what the numbers imply; it does not watch your footage."
+    },
+    {
+      "id": "no-warranty",
+      "title": "No warranty",
+      "body": "The site and the tool are provided \"as is\" without warranties of any kind. We do not promise that results are error-free, that the tool fits every recording setup, or that service will be uninterrupted."
+    },
+    {
+      "id": "limitation-of-liability",
+      "title": "Limitation of liability",
+      "body": "To the maximum extent permitted by law, the site's owner is not liable for any damage, lost footage, missed deadline, or other loss arising from use of the tool or reliance on its results. You are responsible for verifying every correction before you deliver your work."
+    },
+    {
+      "id": "acceptable-use",
+      "title": "Acceptable use",
+      "body": "You may use the tool freely for any project of yours, commercial or otherwise. Do not attempt to disrupt the site, scrape it in ways that degrade it for others, or misrepresent the tool as your own product."
+    },
+    {
+      "id": "who-runs-this-site",
+      "title": "Who runs this site",
+      "body": "This is an independent site run by its owner. It is not affiliated with any camera or recorder manufacturer, any video-editing software, or any other drift or sync calculator you may have seen; any mention of such tools is descriptive only."
+    },
+    {
+      "id": "changes",
+      "title": "Changes to these terms",
+      "body": "We may update these terms as the tool changes. The date below shows when this version was written. Continued use after a change means you accept the updated terms."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Terms of Use",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Audio Drift Calculator"
+    }
+  }
+}

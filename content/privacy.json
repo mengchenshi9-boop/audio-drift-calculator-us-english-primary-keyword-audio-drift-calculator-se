@@ -1,0 +1,43 @@
+{
+  "title": "Privacy Policy – Audio Drift Calculator",
+  "description": "How Audio Drift Calculator handles your data: nothing you type or measure is uploaded, no account is required, and no audio ever leaves your browser.",
+  "h1": "Privacy Policy",
+  "heroText": "This policy explains what Audio Drift Calculator collects, what it stores, and what it never touches. The short version: every drift calculation runs in your browser, and nothing is uploaded.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "what-we-collect",
+      "title": "What we collect",
+      "body": "Nothing. Audio Drift Calculator is a browser-only tool: the offsets you measure, the stretch factor you compute, and the drift per minute you read off the result screen stay on your own device. There is no account to create, no upload button, and no server that receives your audio files or your measurements."
+    },
+    {
+      "id": "how-the-tool-works",
+      "title": "How the tool works without a server",
+      "body": "When you measure a waveform offset between two clap sync points, or compare a camera's clock against an external recorder's clock, the numbers are read and calculated by JavaScript on the page you have open. Closing the tab erases them. No copy of your recording is transmitted anywhere at any point."
+    },
+    {
+      "id": "local-storage",
+      "title": "Local storage",
+      "body": "The tool may remember your last inputs in your browser's local storage so a refresh does not lose your work. This data never leaves your device and you can clear it any time through your browser settings."
+    },
+    {
+      "id": "analytics-and-ads",
+      "title": "Analytics and third parties",
+      "body": "We do not run advertising trackers on this site. If basic, privacy-respecting page analytics are ever added, this section will name them and say exactly what they record."
+    },
+    {
+      "id": "questions",
+      "title": "Questions",
+      "body": "If you have a privacy question or want to confirm something this policy does not cover, write to us through the message form on the [contact page](/contact/). Include what you were doing in the tool so we can answer specifically."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Privacy Policy",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Audio Drift Calculator"
+    }
+  }
+}

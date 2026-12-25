@@ -1,0 +1,16 @@
+{
+  "name": "Audio Drift Calculator",
+  "short_name": "Audio Drift Calculator",
+  "description": "Free audio drift calculator: enter two clap offsets and get the stretch factor, fixed offset and a copy-ready FFmpeg atempo command. Runs entirely in your browser.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#101b22",
+  "theme_color": "#101b22",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}

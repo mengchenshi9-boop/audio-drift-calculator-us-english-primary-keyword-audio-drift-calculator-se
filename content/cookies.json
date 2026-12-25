@@ -1,0 +1,38 @@
+{
+  "title": "Cookie Notice – Audio Drift Calculator",
+  "description": "Audio Drift Calculator sets no advertising or tracking cookies. Learn what is stored locally in your browser and how to clear it.",
+  "h1": "Cookie Notice",
+  "heroText": "Audio Drift Calculator sets no advertising or tracking cookies. There is nothing to consent to, because there is no third-party tracking on this site.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "no-tracking-cookies",
+      "title": "No tracking cookies",
+      "body": "This site does not use cookies for advertising, cross-site tracking, or analytics profiles. It does not load ad networks or social-media pixels, so no third party reads anything about your visit."
+    },
+    {
+      "id": "what-your-browser-stores",
+      "title": "What your browser stores",
+      "body": "The only storage is local: the tool may keep your last measurement inputs — clap offsets, clock rates, a stretch factor — in your browser's local storage so a page refresh does not erase them. This stays on your device, is never sent anywhere, and disappears when you clear site data."
+    },
+    {
+      "id": "clearing-storage",
+      "title": "Clearing stored data",
+      "body": "To remove everything this site has stored, clear site data for this domain in your browser settings. The tool works fully without any stored data; it simply forgets your last inputs."
+    },
+    {
+      "id": "changes-to-this-notice",
+      "title": "If this changes",
+      "body": "If we ever add a service that requires cookies, this notice will name it, explain what it stores, and tell you how to refuse it before any cookie is set."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Cookie Notice",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Audio Drift Calculator"
+    }
+  }
+}

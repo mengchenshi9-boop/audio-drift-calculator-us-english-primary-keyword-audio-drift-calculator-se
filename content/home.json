@@ -1,0 +1,267 @@
+{
+  "title": "Audio Drift Calculator – Fix Audio That Drifts Out of Sync",
+  "description": "Free audio drift calculator: measure two clap offsets and get the retime percentage or fixed shift that re-syncs external audio with picture. Runs in your browser.",
+  "h1": "Audio Drift Calculator",
+  "heroText": "Measure the sync offset at two claps and this audio drift calculator returns the playback rate correction that pulls your external audio back onto picture — a retime percentage, a fixed shift, or the drift in parts per million. Everything runs in your browser: no sign-up, and it is free.",
+  "ctas": [
+    {
+      "label": "Calculate my drift fix",
+      "href": "#tool",
+      "primary": true
+    },
+    {
+      "label": "How to measure the offsets",
+      "href": "#how-to-measure",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "tool",
+      "title": "Three ways to correct drifting audio",
+      "body": "Each mode answers a different kind of sync offset problem: pick the one that matches what you measured. Nothing you enter is uploaded — see the [privacy policy](/privacy/) — and the site itself sets no tracking cookies, per its [cookie policy](/cookies/).",
+      "items": [
+        {
+          "title": "Two-clap drift",
+          "body": "Enter the offset at a clap near the start of the take, the offset at a clap near the end, and the minutes between them. You get the stretch factor, the retime percentage to set, and the drift at any point in the take."
+        },
+        {
+          "title": "Fixed offset",
+          "body": "When the audio is out of sync by the same amount the whole way through, one measurement is enough. The result is the single shift, in milliseconds and frames, and the direction to move the track."
+        },
+        {
+          "title": "Clock mismatch (ppm)",
+          "body": "Enter two recording rates, such as 48 kHz against 48.048 kHz, and get the mismatch in parts per million, the drift per minute, the drift at the end of your take, and the resample ratio that removes it."
+        }
+      ],
+      "table": {
+        "caption": "Common clock pairs and how far they drift. A 0.1% mismatch (1,000 ppm) is 3.6 seconds after one hour.",
+        "columns": [
+          "Clock pair",
+          "Mismatch (ppm)",
+          "Drift per minute",
+          "Drift after one hour"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "48 kHz vs 48.048 kHz",
+              "+1,000",
+              "60 ms",
+              "3.6 s"
+            ],
+            "status": "working",
+            "recordKey": "pair-48000-48048",
+            "evidenceRefs": [
+              "ev_002",
+              "ev_005"
+            ],
+            "observedAt": "2026-12-25",
+            "sourceUrl": "https://virt.tools/tools/audio-sync-drift-calculator/"
+          },
+          {
+            "cells": [
+              "48.048 kHz vs 48 kHz",
+              "−1,000",
+              "−60 ms",
+              "−3.6 s"
+            ],
+            "status": "working",
+            "recordKey": "pair-48048-48000",
+            "evidenceRefs": [
+              "ev_002"
+            ],
+            "observedAt": "2026-12-25",
+            "sourceUrl": "https://www.yuzool.com/audio-tools/drift-calculator/"
+          },
+          {
+            "cells": [
+              "23.976 fps vs 24 fps",
+              "+1,000",
+              "60 ms",
+              "3.6 s"
+            ],
+            "status": "working",
+            "recordKey": "pair-23976-24",
+            "evidenceRefs": [
+              "ev_002"
+            ],
+            "observedAt": "2026-12-25",
+            "sourceUrl": "https://www.yuzool.com/audio-tools/drift-calculator/"
+          }
+        ],
+        "lastCheckedAt": "2026-12-25"
+      }
+    },
+    {
+      "id": "how-to-measure",
+      "title": "How to measure a sync offset",
+      "body": "Two claps, two measurements, one number to type in. Zoom your waveform until you can see individual frames and the numbers get reliable.",
+      "steps": [
+        {
+          "title": "Clap twice",
+          "body": "Clap on camera, on both the camera audio and the external recorder, right after you press record and again near the end of the take. Fixed offset mode needs only one clap."
+        },
+        {
+          "title": "Find both peaks",
+          "body": "In your editor, zoom into the waveform until the clap peak is a single sharp spike. Find that spike in the camera track and in the external track."
+        },
+        {
+          "title": "Measure the offset",
+          "body": "Subtract: external audio peak minus camera audio peak, in milliseconds. Positive means the external audio peak comes later, so the audio lags the picture. Negative means the audio is ahead."
+        },
+        {
+          "title": "Enter and check",
+          "body": "Enter the offsets and the minutes between the claps. After you apply the fix, check a third sync event — a door slam, a word — before you commit. If it is still off by more than a frame, re-measure rather than adjust the number."
+        }
+      ]
+    },
+    {
+      "id": "formula",
+      "title": "The formula behind the result",
+      "body": "One formula governs every result on this page. Drift from a clock mismatch grows linearly: a 1,000 ppm mismatch is 0.1% of the running time, so a 20-minute take finishes 1.2 seconds apart.",
+      "items": [
+        {
+          "title": "Playback rate correction",
+          "body": "retime percentage = 100 + (end offset − start offset) ÷ (minutes × 60,000) × 100. Worked example: audio falls 720 ms behind over 30 minutes, so 720 ÷ 1,800,000 = 0.04% — retime the audio to 100.04%."
+        },
+        {
+          "title": "Drift per minute",
+          "body": "(end offset − start offset) ÷ minutes. In the example, 720 ms ÷ 30 = 24 ms per minute, about 400 ppm."
+        },
+        {
+          "title": "Resample ratio",
+          "body": "recorded rate ÷ true rate. For 48.048 kHz against 48 kHz the ratio is 1.001: resampling by that ratio removes the entire mismatch instead of retiming."
+        },
+        {
+          "title": "Fixed offset",
+          "body": "One measurement, applied once: move the whole track by the measured milliseconds, in the direction the sign shows. A fixed offset does not grow, so no rate correction applies."
+        }
+      ]
+    },
+    {
+      "id": "ffmpeg-next-step",
+      "title": "Apply the correction",
+      "body": "The result gives you a percentage and a shift. Here is where each one goes, with the command if you fix takes outside an editor.",
+      "steps": [
+        {
+          "title": "Retime in your editor",
+          "body": "Set the audio clip's speed to the retime percentage, for example 100.04%, in DaVinci Resolve or Premiere Pro. The whole track stretches or compresses to match picture for its full length."
+        },
+        {
+          "title": "Or retime with FFmpeg",
+          "body": "atempo converts the percentage to a factor: 100.04% becomes 1.0004, so ffmpeg -i take.wav -af atempo=1.0004 out.wav. FFmpeg's atempo accepts factors between 0.5 and 100; chain two filters for corrections outside that range."
+        },
+        {
+          "title": "Shift for a fixed offset",
+          "body": "Slide the audio track by the returned milliseconds and direction, or delay it in FFmpeg with adelay. One move, done."
+        },
+        {
+          "title": "Verify with a third event",
+          "body": "Play a sync point in the middle that you never measured. If it lines up within a frame, the correction holds; if not, the offsets were misread. These results are an aid to your own measurements — always confirm against your footage before you render."
+        }
+      ]
+    },
+    {
+      "id": "faq",
+      "title": "Questions",
+      "body": "Six questions people ask before they trust a drift correction. Each one is answered below; if yours is missing, the contact page takes it."
+    }
+  ],
+  "faq": [
+    {
+      "question": "What does a positive sync offset mean?",
+      "answer": "It is the sign convention every result on this page follows. You compare the clap peak in the external audio with the same peak in the camera audio: a positive number means the external peak arrives later, so the audio lags the picture and its clock runs slow. A negative number means the audio is ahead. The correction direction follows from this sign automatically."
+    },
+    {
+      "question": "What is 48.048 kHz and why does it cause drift?",
+      "answer": "It is a recording clock 0.1% faster than standard 48 kHz, used on some devices to match film pull-down rates. Recording at 48.048 kHz and playing back at 48 kHz stretches the running time by 0.1%, about 3.6 seconds over an hour, so long takes drift visibly. A resample ratio of 1.001, or a 0.1% retime, removes it."
+    },
+    {
+      "question": "When is audio drift linear, and when is it not?",
+      "answer": "Drift from a clock mismatch between two devices grows linearly with running time, so two measurements fix the whole take. Drift is not linear when sync drops out and returns, when the recorder's clock varies with temperature over a very long session, or when the offset jumps at an edit. If your two measurements do not predict the middle of the take, treat the result as a starting point and split the take."
+    },
+    {
+      "question": "How do I tell a fixed offset from gradual drift?",
+      "answer": "Measure the sync offset at two points, one near the start and one near the end. If both readings are about the same, the audio is shifted by a constant amount and fixed offset mode applies: one measurement, one shift, done. If the end reading is clearly larger, the audio drifts, and two-clap mode gives you the retime percentage instead."
+    },
+    {
+      "question": "How accurate are the results?",
+      "answer": "The math is exact for the numbers you enter, so accuracy depends on how well you measured the two offsets. At a 24 fps frame time of about 41.7 ms, a measurement error of one frame can move a long-take correction noticeably, which is why the result asks you to verify against a third sync event. The calculator is an aid for your own measurements, not a substitute for checking the footage."
+    },
+    {
+      "question": "Who runs this site, and where do my numbers go?",
+      "answer": "This is an independent site run by its owner. Every calculation happens in your own browser: nothing you type or paste is sent to a server, and no sign-up is needed. If a result looks wrong, or you want a mode this calculator does not have yet, write through the form on the [contact page](/contact/) — include your inputs and the result you expected, and it helps improve the tool."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "applicationCategory": "MultimediaApplication",
+        "description": "Browser calculator that converts two measured sync offsets into the playback rate correction, fixed shift, or resample ratio that re-syncs external audio with picture.",
+        "name": "Audio Drift Calculator",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "operatingSystem": "Any (runs in the browser)"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It is the sign convention every result on this page follows. You compare the clap peak in the external audio with the same peak in the camera audio: a positive number means the external peak arrives later, so the audio lags the picture and its clock runs slow. A negative number means the audio is ahead. The correction direction follows from this sign automatically."
+            },
+            "name": "What does a positive sync offset mean?"
+          },
+          {
+            "@type": "Question",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It is a recording clock 0.1% faster than standard 48 kHz, used on some devices to match film pull-down rates. Recording at 48.048 kHz and playing back at 48 kHz stretches the running time by 0.1%, about 3.6 seconds over an hour, so long takes drift visibly. A resample ratio of 1.001, or a 0.1% retime, removes it."
+            },
+            "name": "What is 48.048 kHz and why does it cause drift?"
+          },
+          {
+            "@type": "Question",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Drift from a clock mismatch between two devices grows linearly with running time, so two measurements fix the whole take. Drift is not linear when sync drops out and returns, when the recorder's clock varies with temperature over a very long session, or when the offset jumps at an edit. If your two measurements do not predict the middle of the take, treat the result as a starting point and split the take."
+            },
+            "name": "When is audio drift linear, and when is it not?"
+          },
+          {
+            "@type": "Question",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Measure the sync offset at two points, one near the start and one near the end. If both readings are about the same, the audio is shifted by a constant amount and fixed offset mode applies: one measurement, one shift, done. If the end reading is clearly larger, the audio drifts, and two-clap mode gives you the retime percentage instead."
+            },
+            "name": "How do I tell a fixed offset from gradual drift?"
+          },
+          {
+            "@type": "Question",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The math is exact for the numbers you enter, so accuracy depends on how well you measured the two offsets. At a 24 fps frame time of about 41.7 ms, a measurement error of one frame can move a long-take correction noticeably, which is why the result asks you to verify against a third sync event. The calculator is an aid for your own measurements, not a substitute for checking the footage."
+            },
+            "name": "How accurate are the results?"
+          },
+          {
+            "@type": "Question",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "This is an independent site run by its owner. Every calculation happens in your own browser: nothing you type or paste is sent to a server, and no sign-up is needed. If a result looks wrong, or you want a mode this calculator does not have yet, write through the form on the contact page — include your inputs and the result you expected, and it helps improve the tool."
+            },
+            "name": "Who runs this site, and where do my numbers go?"
+          }
+        ]
+      }
+    ]
+  }
+}

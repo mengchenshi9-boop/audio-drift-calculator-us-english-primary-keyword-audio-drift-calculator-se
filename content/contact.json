@@ -1,0 +1,54 @@
+{
+  "title": "Contact Audio Drift Calculator",
+  "description": "Write to the owner of Audio Drift Calculator: report a result that looks wrong, suggest a mode, or ask a privacy question through the message form.",
+  "h1": "Contact",
+  "heroText": "This site is run by its owner, and messages through the form below reach them directly. There is no sign-up and nothing you send is published.",
+  "ctas": [
+    {
+      "label": "Back to the calculator",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-to-write",
+      "title": "What to write about",
+      "body": "Each kind of message is most useful with a few details included.",
+      "items": [
+        {
+          "title": "A result that looks wrong",
+          "body": "Include the numbers you entered, the mode you used, and the result you expected. That is enough to reproduce the calculation and fix it if it is broken."
+        },
+        {
+          "title": "A missing mode or feature",
+          "body": "Say what you were trying to fix and what measurement you had. Requests that name the job are the ones that shape new modes."
+        },
+        {
+          "title": "Privacy questions",
+          "body": "Nothing you enter in the calculator leaves your browser, so there is usually nothing stored to delete. For questions about the pages themselves or data you sent in a message, use the form and say which page."
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "title": "What this site cannot help with",
+      "body": "The site provides calculations only, so it cannot repair your audio or video files, troubleshoot your camera, recorder or editing software, or offer sync services for hire. For help applying a correction, the [steps on the home page](/) walk through the editors and the FFmpeg command."
+    },
+    {
+      "id": "form",
+      "title": "Send a message",
+      "body": "Use the form below. Include the inputs and the expected result for anything about a calculation, and you will hear back when the owner reads and acts on it."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Contact Audio Drift Calculator",
+    "about": "Contact page for the Audio Drift Calculator, a free browser tool for correcting audio that drifts out of sync.",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Audio Drift Calculator"
+    }
+  }
+}
