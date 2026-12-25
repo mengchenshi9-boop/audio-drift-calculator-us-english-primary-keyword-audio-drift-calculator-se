@@ -36,6 +36,7 @@ export default function DriftCalculator({ strings, id }: { strings: Strings; id:
   const [cameraRate, setCameraRate] = useState("48000");
   const [recorderRate, setRecorderRate] = useState("");
   const [copied, setCopied] = useState(false);
+  const [submitted, setSubmitted] = useState(false);
 
   useEffect(() => {
     try {
@@ -81,7 +82,7 @@ export default function DriftCalculator({ strings, id }: { strings: Strings; id:
     : null;
   const rateMsPerMinute = ratePpm !== null ? (ratePpm / 1e6) * 60000 : null;
 
-  const run = () => { setCopied(false); };
+  const run = () => { setCopied(false); setSubmitted(true); };
 
   const zeroDrift = mode === "claps" && drift === 0;
   const hasResult = mode === "claps" ? retime !== null && drift !== null : mode === "offset" ? shiftMs !== null : ratePpm !== null;
@@ -145,20 +146,25 @@ export default function DriftCalculator({ strings, id }: { strings: Strings; id:
       )}
       <PrimaryAction
         type="button"
-        disabled={!ready}
         data-jtbd-action="Two-clap drift correction"
-        hint={strings.calculateNotReady}
         className="adc-calculate"
         onClick={run}
       >
         {strings.calculate}
       </PrimaryAction>
+      {!ready ? <p className="ss-hint">{strings.calculateNotReady}</p> : null}
       <p className="adc-stored">{strings.storedNote}</p>
     </div>
   );
 
   const result =
-    state === "idle" ? null
+    !submitted ? null
+    : submitted && !ready ? (
+      <div className="adc-result" data-state="empty" data-tool-output="">
+        <h3 className="adc-result-title">{strings.calculate}</h3>
+        <p>{strings.calculateNotReady}</p>
+      </div>
+    )
     : zeroDrift ? (
       <div className="adc-result" data-state="empty">
         <h3 className="adc-result-title">{strings.zeroDriftTitle}</h3>
