@@ -54,6 +54,7 @@ export type UiStrings = {
     invalidNumber: string;
     resultLabel: string;
     storedNote: string;
+    closingNote: string;
     retimeHelp: string;
     driftHelp: string;
     mismatchHelp: string;
@@ -102,7 +103,7 @@ const en: UiStrings = {
     reset: "Reset",
     sampleTitle: "Example: claps 720 ms apart across a 30-minute take",
     sampleAction: "Run this example",
-    sampleNote: "Sample measurement — the result below comes from the real calculator.",
+    sampleNote: "Sample measurement, the result below comes from the real calculator.",
     retime: "Retime the audio to",
     driftPerMinute: "Drift per minute",
     totalDrift: "Total drift over the take",
@@ -114,7 +115,7 @@ const en: UiStrings = {
     directionLater: "later",
     zeroDriftTitle: "The two offsets match",
     zeroDriftBody:
-      "Equal offsets mean the audio is not drifting — it sits at one fixed offset. Switch to Fixed offset mode to get the shift instead.",
+      "Equal offsets mean the audio is not drifting, it sits at one fixed offset. Switch to Fixed offset mode to get the shift instead.",
     zeroDriftSwitch: "Switch to Fixed offset",
     ffmpegTitle: "Apply it with FFmpeg",
     copy: "Copy command",
@@ -123,6 +124,7 @@ const en: UiStrings = {
     invalidNumber: "Enter a number.",
     resultLabel: "Result",
     storedNote: "Your last inputs are kept in this browser only, so a refresh does not lose them.",
+    closingNote: "No upload, no account: every number is computed in your browser, and nothing you type leaves this page.",
     retimeHelp: "Stretch or shrink the audio clip to this percentage and it stays in step for the whole take.",
     driftHelp: "How far the audio falls behind (or runs ahead) each minute.",
     mismatchHelp: "How far the recorded clock sits from the true clock, in parts per million.",

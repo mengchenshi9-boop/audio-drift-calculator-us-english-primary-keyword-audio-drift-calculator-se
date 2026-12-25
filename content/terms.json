@@ -25,11 +25,29 @@
       "title": "Limitation of liability",
       "body": "To the maximum extent permitted by law, the site's owner is not liable for any damage, lost footage, missed deadline, or other loss arising from use of the tool or reliance on its results. You are responsible for verifying every correction before you deliver your work.",
       "table": {
-        "columns": ["Loss", "Who carries it"],
+        "columns": [
+          "Loss",
+          "Who carries it"
+        ],
         "rows": [
-          { "cells": ["A result that turns out wrong", "You — verify every correction before you deliver your work"] },
-          { "cells": ["Lost footage, missed deadline or other damage", "Not covered: the site's owner is not liable to the maximum extent permitted by law"] },
-          { "cells": ["Tool unavailable or a result that does not fit your setup", "Provided \"as is\", without a promise of uninterrupted service"] }
+          {
+            "cells": [
+              "A result that turns out wrong",
+              "You, verify every correction before you deliver your work"
+            ]
+          },
+          {
+            "cells": [
+              "Lost footage, missed deadline or other damage",
+              "Not covered: the site's owner is not liable to the maximum extent permitted by law"
+            ]
+          },
+          {
+            "cells": [
+              "Tool unavailable or a result that does not fit your setup",
+              "Provided \"as is\", without a promise of uninterrupted service"
+            ]
+          }
         ]
       }
     },

@@ -17,7 +17,8 @@ type SectionLike = {
   steps?: readonly { title: string; body: string }[];
   items?: readonly { title: string; body: string }[];
   faq?: readonly { question: string; answer: string }[];
-  table?: { caption?: string; columns: string[]; rows: { cells: string[] }[] };
+  table?: { caption?: string; columns: string[]; rows: { cells: string[] }[]; lastCheckedAt?: string };
+  lastCheckedAt?: string;
 };
 
 /** A drawn-in-code figure for "How to measure a sync offset": two claps on a
@@ -61,6 +62,11 @@ export default function HomePage({ content, config }: NativeRouteProps) {
   };
 
   const toolSection = sections.find((section) => section.id === "tool");
+  const lastChecked = sections
+    .map((s) => s.lastCheckedAt ?? s.table?.lastCheckedAt ?? "")
+    .filter(Boolean)
+    .sort()
+    .at(-1);
   const rest = sections.filter((section) => section.id !== "tool");
 
   return (
@@ -85,10 +91,13 @@ export default function HomePage({ content, config }: NativeRouteProps) {
 
       {rest.map(renderSection)}
 
+      {lastChecked ? (
+        <p className="adc-last-checked">Page last updated: {lastChecked}</p>
+      ) : null}
       <Closing
         id="closing"
         title={(content.ctas ?? [])[0]?.label}
-        line={strings.tool.storedNote}
+        line={strings.tool.closingNote}
         action={
           <a className="ss-primary" href="#tool">
             {(content.ctas ?? [])[0]?.label}

@@ -96,3 +96,26 @@
   background-color: #1f303b;
   color: #f2f6f8;
 }
+
+/* Skip link: first Tab jumps to the main content. */
+.ss-skip {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+}
+.ss-skip:focus {
+  left: 16px;
+  top: 16px;
+  z-index: 60;
+  padding: 8px 14px;
+  background: var(--surface, #fff);
+  color: var(--ink, #111);
+  border: 2px solid var(--accent, #36c);
+  border-radius: var(--radius-control, 8px);
+}
+.adc-last-checked {
+  font-size: 0.85rem;
+  text-align: center;
+  opacity: 0.72;
+  margin-top: 2rem;
+}

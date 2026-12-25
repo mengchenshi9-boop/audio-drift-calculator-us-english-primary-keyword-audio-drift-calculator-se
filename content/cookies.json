@@ -13,7 +13,7 @@
     {
       "id": "what-your-browser-stores",
       "title": "What your browser stores",
-      "body": "The only storage is local: the tool may keep your last measurement inputs — clap offsets, clock rates, a stretch factor — in your browser's local storage so a page refresh does not erase them. This stays on your device, is never sent anywhere, and disappears when you clear site data."
+      "body": "The only storage is local: the tool may keep your last measurement inputs, clap offsets, clock rates, a stretch factor, in your browser's local storage so a page refresh does not erase them. This stays on your device, is never sent anywhere, and disappears when you clear site data."
     },
     {
       "id": "clearing-storage",

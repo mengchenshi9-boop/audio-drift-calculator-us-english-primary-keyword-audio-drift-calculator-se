@@ -2,7 +2,7 @@
   "title": "Audio Drift Calculator – Fix Audio That Drifts Out of Sync",
   "description": "Free audio drift calculator: measure two clap offsets and get the retime percentage or fixed shift that re-syncs external audio with picture. Runs in your browser.",
   "h1": "Audio Drift Calculator",
-  "heroText": "Measure the sync offset at two claps and this audio drift calculator returns the playback rate correction that pulls your external audio back onto picture — a retime percentage, a fixed shift, or the drift in parts per million. Everything runs in your browser: no sign-up, and it is free.",
+  "heroText": "Measure the sync offset at two claps and this audio drift calculator returns the playback rate correction that pulls your external audio back onto picture, a retime percentage, a fixed shift, or the drift in parts per million. Everything runs in your browser: no sign-up, and it is free.",
   "ctas": [
     {
       "label": "Calculate my drift fix",
@@ -19,7 +19,7 @@
     {
       "id": "tool",
       "title": "Three ways to correct drifting audio",
-      "body": "Each mode answers a different kind of sync offset problem: pick the one that matches what you measured. Nothing you enter is uploaded — see the [privacy policy](/privacy/) — and the site itself sets no tracking cookies, per its [cookie policy](/cookies/).",
+      "body": "Each mode answers a different kind of sync offset problem: pick the one that matches what you measured. Nothing you enter is uploaded, see the [privacy policy](/privacy/), and the site itself sets no tracking cookies, per its [cookie policy](/cookies/).",
       "items": [
         {
           "title": "Two-clap drift",
@@ -112,7 +112,7 @@
         },
         {
           "title": "Enter and check",
-          "body": "Enter the offsets and the minutes between the claps. After you apply the fix, check a third sync event — a door slam, a word — before you commit. If it is still off by more than a frame, re-measure rather than adjust the number."
+          "body": "Enter the offsets and the minutes between the claps. After you apply the fix, check a third sync event, a door slam, a word, before you commit. If it is still off by more than a frame, re-measure rather than adjust the number."
         }
       ]
     },
@@ -123,7 +123,7 @@
       "items": [
         {
           "title": "Playback rate correction",
-          "body": "retime percentage = 100 + (end offset − start offset) ÷ (minutes × 60,000) × 100. Worked example: audio falls 720 ms behind over 30 minutes, so 720 ÷ 1,800,000 = 0.04% — retime the audio to 100.04%."
+          "body": "retime percentage = 100 + (end offset − start offset) ÷ (minutes × 60,000) × 100. Worked example: audio falls 720 ms behind over 30 minutes, so 720 ÷ 1,800,000 = 0.04%, retime the audio to 100.04%."
         },
         {
           "title": "Drift per minute",
@@ -140,13 +140,47 @@
       ],
       "table": {
         "caption": "Every quantity in one place, on the worked example (720 ms over 30 minutes)",
-        "columns": ["Quantity", "Formula", "Worked example"],
+        "columns": [
+          "Quantity",
+          "Formula",
+          "Worked example"
+        ],
         "rows": [
-          { "cells": ["Retime percentage", "100 + (end − start) ÷ (minutes × 60,000) × 100", "100 + 720 ÷ 1,800,000 × 100 = 100.04%"] },
-          { "cells": ["Drift per minute", "(end − start) ÷ minutes", "720 ÷ 30 = 24 ms"] },
-          { "cells": ["Clock mismatch", "drift per minute ÷ 60,000", "24 ÷ 60,000 ≈ 400 ppm"] },
-          { "cells": ["Resample ratio", "recorded rate ÷ true rate", "48.048 ÷ 48 = 1.001"] },
-          { "cells": ["Fixed offset", "one measurement, no formula", "shift the whole track by the measured milliseconds"] }
+          {
+            "cells": [
+              "Retime percentage",
+              "100 + (end − start) ÷ (minutes × 60,000) × 100",
+              "100 + 720 ÷ 1,800,000 × 100 = 100.04%"
+            ]
+          },
+          {
+            "cells": [
+              "Drift per minute",
+              "(end − start) ÷ minutes",
+              "720 ÷ 30 = 24 ms"
+            ]
+          },
+          {
+            "cells": [
+              "Clock mismatch",
+              "drift per minute ÷ 60,000",
+              "24 ÷ 60,000 ≈ 400 ppm"
+            ]
+          },
+          {
+            "cells": [
+              "Resample ratio",
+              "recorded rate ÷ true rate",
+              "48.048 ÷ 48 = 1.001"
+            ]
+          },
+          {
+            "cells": [
+              "Fixed offset",
+              "one measurement, no formula",
+              "shift the whole track by the measured milliseconds"
+            ]
+          }
         ],
         "lastCheckedAt": "2026-12-25"
       }
@@ -170,7 +204,7 @@
         },
         {
           "title": "Verify with a third event",
-          "body": "Play a sync point in the middle that you never measured. If it lines up within a frame, the correction holds; if not, the offsets were misread. These results are an aid to your own measurements — always confirm against your footage before you render."
+          "body": "Play a sync point in the middle that you never measured. If it lines up within a frame, the correction holds; if not, the offsets were misread. These results are an aid to your own measurements, always confirm against your footage before you render."
         }
       ]
     },
@@ -203,7 +237,7 @@
     },
     {
       "question": "Who runs this site, and where do my numbers go?",
-      "answer": "This is an independent site run by its owner. Every calculation happens in your own browser: nothing you type or paste is sent to a server, and no sign-up is needed. If a result looks wrong, or you want a mode this calculator does not have yet, write through the form on the [contact page](/contact/) — include your inputs and the result you expected, and it helps improve the tool."
+      "answer": "This is an independent site run by its owner. Every calculation happens in your own browser: nothing you type or paste is sent to a server, and no sign-up is needed. If a result looks wrong, or you want a mode this calculator does not have yet, write through the form on the [contact page](/contact/), include your inputs and the result you expected, and it helps improve the tool."
     }
   ],
   "schema": {
@@ -268,7 +302,7 @@
             "@type": "Question",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "This is an independent site run by its owner. Every calculation happens in your own browser: nothing you type or paste is sent to a server, and no sign-up is needed. If a result looks wrong, or you want a mode this calculator does not have yet, write through the form on the contact page — include your inputs and the result you expected, and it helps improve the tool."
+              "text": "This is an independent site run by its owner. Every calculation happens in your own browser: nothing you type or paste is sent to a server, and no sign-up is needed. If a result looks wrong, or you want a mode this calculator does not have yet, write through the form on the contact page, include your inputs and the result you expected, and it helps improve the tool."
             },
             "name": "Who runs this site, and where do my numbers go?"
           }

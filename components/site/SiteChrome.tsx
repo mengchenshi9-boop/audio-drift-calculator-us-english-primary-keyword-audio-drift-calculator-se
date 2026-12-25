@@ -40,11 +40,14 @@ export function SiteHeader({ config, currentPath }: { config: SiteConfig; curren
   const pathname = usePathname();
   const strings = uiStringsFor(config.language);
   return (
-    <Header
-      brand={<Brand name={config.brandName ?? config.title} logo={config.brandLogo} />}
-      links={navLinks(config, currentPath ?? pathname ?? undefined)}
-      menuLabel={strings.chrome.menu}
-    />
+    <>
+      <a className="ss-skip" href="#main">{strings.chrome.skip}</a>
+      <Header
+        brand={<Brand name={config.brandName ?? config.title} logo={config.brandLogo} />}
+        links={navLinks(config, currentPath ?? pathname ?? undefined)}
+        menuLabel={strings.chrome.menu}
+      />
+    </>
   );
 }
 

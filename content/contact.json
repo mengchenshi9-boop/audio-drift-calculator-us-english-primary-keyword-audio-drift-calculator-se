@@ -43,7 +43,7 @@
     {
       "id": "next-step",
       "title": "Next step: run the calculator",
-      "body": "Nothing here needs to wait on a reply: [open the Audio Drift Calculator](/), enter your clip length and the drift you measured, and the playback-rate correction is computed in your browser — no upload, no sign-up."
+      "body": "Nothing here needs to wait on a reply: [open the Audio Drift Calculator](/), enter your clip length and the drift you measured, and the playback-rate correction is computed in your browser, no upload, no sign-up."
     }
   ],
   "schema": {
