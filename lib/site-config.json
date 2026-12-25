@@ -911,7 +911,9 @@
     }
   ],
   "footerNote": "Audio Drift Calculator is an independent site run by its owner. Results are an aid to your own measurements — always verify the correction against your footage before you commit it.",
+  "attribution": false,
   "analyticsTags": {
     "ga4": "G-N5FCV7QJVY"
-  }
+  },
+  "googleSiteVerification": "j8t5ABS_l9K9x-pMo-Ov2EqVO4ubo5kzqg44fu2TrPU"
 }
