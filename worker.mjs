@@ -1,3 +1,5 @@
+import { handleContact } from "./backend/contact.mjs";
+
 // CSP script-src (CSP_SCRIPT_SRC wrangler var):
 //   unset / anything else -> no script-src of either kind (the default). The
 //                            enforced header still carries base-uri,
@@ -198,6 +200,19 @@ async function retainedStyle(request, response, env, ctx) {
 
 export default {
   async fetch(request, env, ctx) {
+    const url = new URL(request.url);
+    if (url.pathname === "/api/_site/contact" && request.method === "POST") {
+      return handleContact(request, env);
+    }
+    if (url.pathname === "/api/_site/events" && request.method === "POST") {
+      // The layout kit's aggregate endpoint: accepts one event, stores nothing
+      // identifiable, answers so the browser never sees a failed request.
+      try {
+        const body = await request.json();
+        if (body && typeof body.name === "string" && body.name) return new Response(null, { status: 204 });
+      } catch { /* a malformed report is dropped quietly. */ }
+      return new Response(null, { status: 204 });
+    }
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
     const canonical = publicHostRedirect(request, env);

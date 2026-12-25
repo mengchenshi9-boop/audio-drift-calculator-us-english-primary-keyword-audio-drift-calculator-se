@@ -61,3 +61,18 @@ binding = "CF_VERSION_METADATA"
 [env.production.vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-023769cd-4dd-audio-drift-cal.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "production"
+
+# Contact form storage (backend/contact.mjs, POST /api/_site/contact) binds a D1
+# database as DB. The owner's Cloudflare free-tier D1 quota is spent (10/10
+# databases, all on other sites), so the database does not exist yet. Create it
+# when a slot frees, then uncomment in both environments and apply migrations:
+#   npx wrangler d1 create audio-drift-calculator-preview
+#   npx wrangler d1 create audio-drift-calculator-production
+#   npx wrangler d1 migrations apply DB --env preview --remote
+#   npx wrangler d1 migrations apply DB --env production --remote
+# Until then the endpoint answers 503 storage_unavailable and the contact form
+# says the message could not be stored.
+# [[d1_databases]]
+# binding = "DB"
+# database_name = "audio-drift-calculator-preview"
+# database_id = "<uuid>"

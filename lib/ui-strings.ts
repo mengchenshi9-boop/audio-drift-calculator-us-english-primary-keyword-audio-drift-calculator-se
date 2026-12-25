@@ -1,54 +1,148 @@
-// The words the site's own code writes, in every language the site serves.
-//
-// Page copy lives in content/*.json. Everything else a visitor reads comes
-// from here: a tool's labels, buttons, placeholders, progress and result
-// states, error messages and their fixes, aria-labels, the header's and the
-// footer's own words. A component never writes a sentence inline.
-//
-// How a page uses it: the page (a server component) knows its language
-// (the resolved locale's code, or siteConfig.language) and passes
-// `uiStringsFor(language)` to its "use client" tool as a prop; the tool
-// renders `t.someKey`. This module imports nothing, so a client component
-// that does import it ships only these strings, never lib/site-config.json.
-// A new language is then a data change: add its entry below and its pages
-// under /{code}/, and no component changes.
-//
-// The site's to write and extend: the starter ships it empty.
+// The site's own interface strings, by key. Words the site's own code writes
+// for a visitor (tool labels, states, errors, aria-labels, chrome words) come
+// from here — never from a literal in a component. A page passes
+// uiStringsFor(language) to its client tools as props; a client component
+// never imports lib/site-config.
 
-/** Every string the site's code uses, in the primary language. */
-const primary = {
-  // toolStart: "Start",
-  // toolErrorTooLarge: "This file is over {limit}. Trim it or pick a smaller one.",
-} satisfies Record<string, string>;
-
-export type UiStringKey = keyof typeof primary;
-export type UiStrings = Record<UiStringKey, string>;
-
-/** Each secondary language, keyed by its locale code ("es", "pt"). Written
- * for that market, not translated word for word: its examples, units and
- * genres are the ones its visitors know. A key left out shows the primary
- * text, which QA reports on that locale's pages. */
-const translations: Record<string, Partial<UiStrings>> = {
+export type UiStrings = {
+  chrome: {
+    skip: string;
+    menu: string;
+    contact: string;
+    home: string;
+    copyright: string;
+  };
+  tool: {
+    label: string;
+    modeClaps: string;
+    modeOffset: string;
+    modePpm: string;
+    modeLabel: string;
+    firstClap: string;
+    secondClap: string;
+    minutes: string;
+    offset: string;
+    frameRate: string;
+    cameraRate: string;
+    recorderRate: string;
+    hertz: string;
+    milliseconds: string;
+    minutesUnit: string;
+    framesUnit: string;
+    calculate: string;
+    calculateNotReady: string;
+    reset: string;
+    sampleTitle: string;
+    sampleAction: string;
+    sampleNote: string;
+    retime: string;
+    driftPerMinute: string;
+    totalDrift: string;
+    clockMismatch: string;
+    atempo: string;
+    shift: string;
+    frames: string;
+    directionEarlier: string;
+    directionLater: string;
+    zeroDriftTitle: string;
+    zeroDriftBody: string;
+    zeroDriftSwitch: string;
+    ffmpegTitle: string;
+    copy: string;
+    copied: string;
+    minutesHint: string;
+    invalidNumber: string;
+    resultLabel: string;
+    storedNote: string;
+    retimeHelp: string;
+    driftHelp: string;
+    mismatchHelp: string;
+    shiftHelp: string;
+  };
+  contactForm: {
+    email: string;
+    emailPlaceholder: string;
+    message: string;
+    messagePlaceholder: string;
+    submit: string;
+    sending: string;
+    stored: string;
+    failed: string;
+    retention: string;
+  };
 };
 
-/** The strings of one language, the primary text filling any key it lacks. */
-export function uiStringsFor(language: string): UiStrings {
-  const code = (language || "").trim().toLowerCase();
-  const own = translations[code] ?? translations[code.split("-")[0]] ?? {};
-  return { ...primary, ...own } as UiStrings;
-}
+const en: UiStrings = {
+  chrome: {
+    skip: "Skip to the calculator",
+    menu: "Menu",
+    contact: "Contact",
+    home: "Audio Drift Calculator",
+    copyright: "© Audio Drift Calculator. All rights reserved.",
+  },
+  tool: {
+    label: "Audio drift calculator",
+    modeClaps: "Two claps",
+    modeOffset: "Fixed offset",
+    modePpm: "Clock rates",
+    modeLabel: "What you measured",
+    firstClap: "First clap offset",
+    secondClap: "Second clap offset",
+    minutes: "Take length",
+    offset: "Measured offset",
+    frameRate: "Project frame rate",
+    cameraRate: "Camera clock",
+    recorderRate: "Recorder clock",
+    hertz: "Hz",
+    milliseconds: "ms",
+    minutesUnit: "min",
+    framesUnit: "frames",
+    calculate: "Calculate the retime",
+    calculateNotReady: "Enter every measurement above",
+    reset: "Reset",
+    sampleTitle: "Example: claps 720 ms apart across a 30-minute take",
+    sampleAction: "Run this example",
+    sampleNote: "Sample measurement — the result below comes from the real calculator.",
+    retime: "Retime the audio to",
+    driftPerMinute: "Drift per minute",
+    totalDrift: "Total drift over the take",
+    clockMismatch: "Clock mismatch",
+    atempo: "FFmpeg atempo factor",
+    shift: "Shift the audio",
+    frames: "In frames at this rate",
+    directionEarlier: "earlier",
+    directionLater: "later",
+    zeroDriftTitle: "The two offsets match",
+    zeroDriftBody:
+      "Equal offsets mean the audio is not drifting — it sits at one fixed offset. Switch to Fixed offset mode to get the shift instead.",
+    zeroDriftSwitch: "Switch to Fixed offset",
+    ffmpegTitle: "Apply it with FFmpeg",
+    copy: "Copy command",
+    copied: "Copied",
+    minutesHint: "Take length must be above 0 minutes.",
+    invalidNumber: "Enter a number.",
+    resultLabel: "Result",
+    storedNote: "Your last inputs are kept in this browser only, so a refresh does not lose them.",
+    retimeHelp: "Stretch or shrink the audio clip to this percentage and it stays in step for the whole take.",
+    driftHelp: "How far the audio falls behind (or runs ahead) each minute.",
+    mismatchHelp: "How far the recorded clock sits from the true clock, in parts per million.",
+    shiftHelp: "One fixed move; the offset does not grow over the take.",
+  },
+  contactForm: {
+    email: "Your email",
+    emailPlaceholder: "you@example.com",
+    message: "Message",
+    messagePlaceholder: "What happened, what you entered, and what you expected.",
+    submit: "Send message",
+    sending: "Sending…",
+    stored: "Message stored. The owner reads every message and replies by email.",
+    failed: "The message could not be stored. Please try again.",
+    retention: "Messages are kept only until the owner has read and answered them, then deleted.",
+  },
+};
 
-/** Fill "{name}" slots: formatMessage(t.toolErrorTooLarge, { limit: "50 MB" }). */
-export function formatMessage(template: string, values: Record<string, string | number>): string {
-  return template.replace(/\{(\w+)\}/g, (slot, name: string) => (name in values ? String(values[name]) : slot));
-}
+const strings: Record<string, UiStrings> = { en };
 
-/** A number as this language writes it (1,234.5 or 1.234,5). */
-export function formatNumber(value: number, language: string, options?: Intl.NumberFormatOptions): string {
-  return new Intl.NumberFormat(language || "en", options).format(value);
-}
-
-/** A price in its own currency, as this language writes it (R$ 29,90, 9,99 €). */
-export function formatPrice(amount: number, currency: string, language: string): string {
-  return new Intl.NumberFormat(language || "en", { style: "currency", currency }).format(amount);
+export function uiStringsFor(language?: string): UiStrings {
+  return strings[language ?? "en"] ?? en;
 }

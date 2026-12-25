@@ -1,0 +1,30 @@
+import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
+import { DocSections, RichText } from "./doc";
+import ContactForm from "./ContactForm";
+import { uiStringsFor } from "@/lib/ui-strings";
+import type { NativeRouteProps } from "./registry";
+
+export default function ContactPage({ content, config }: NativeRouteProps) {
+  const strings = uiStringsFor(config.language);
+  const sections = content.sections;
+  const formSection = sections.find((section) => section.id === "form");
+  const other = sections.filter((section) => section.id !== "form");
+  return (
+    <>
+      <SiteHeader routePath="/contact/" />
+      <main id="main" className="doc-page">
+        <h1>{content.h1}</h1>
+        <RichText text={content.heroText} id="hero" />
+        <DocSections sections={other} />
+        {formSection ? (
+          <section id="form" aria-labelledby="form-title" className="ss-section">
+            <h2 id="form-title">{formSection.title}</h2>
+            <RichText text={formSection.body} id="form-body" />
+            <ContactForm strings={strings.contactForm} />
+          </section>
+        ) : null}
+      </main>
+      <SiteFooter />
+    </>
+  );
+}

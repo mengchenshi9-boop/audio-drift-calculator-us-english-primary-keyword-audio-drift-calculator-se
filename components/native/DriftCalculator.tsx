@@ -1,0 +1,227 @@
+"use client";
+
+// The Audio Drift Calculator: three modes, one canonical formula per the plan
+// (P29). Everything derives from the drift between the two measured offsets:
+//   drift(ms)        = secondOffset - firstOffset
+//   driftPerMinute   = drift / minutes
+//   retime(%)        = 100 + drift / (minutes * 60000) * 100
+//   clockMismatch    = driftPerMinute / 60000 * 1e6  (ppm)
+//   atempo           = retime / 100
+// Fixed-offset mode: one shift = the measured offset (audio moved that much
+// earlier), expressed in milliseconds and in frames at the project rate.
+import { useEffect, useState } from "react";
+import { ToolFrame, Fields, Field, PrimaryAction } from "@/components/Layout";
+import type { UiStrings } from "@/lib/ui-strings";
+
+type Strings = UiStrings["tool"];
+type Mode = "claps" | "offset" | "ppm";
+
+const STORE_KEY = "drift-calculator-inputs";
+const num = (text: string) => {
+  const value = Number(text);
+  return text.trim() !== "" && Number.isFinite(value) ? value : null;
+};
+const fmt = (value: number, digits = 2) => {
+  const fixed = value.toFixed(digits);
+  return fixed.replace(/\.?0+$/, "") || "0";
+};
+
+export default function DriftCalculator({ strings, id }: { strings: Strings; id: string }) {
+  const [mode, setMode] = useState<Mode>("claps");
+  const [firstOffset, setFirstOffset] = useState("");
+  const [secondOffset, setSecondOffset] = useState("");
+  const [minutes, setMinutes] = useState("");
+  const [offset, setOffset] = useState("");
+  const [frameRate, setFrameRate] = useState("24");
+  const [cameraRate, setCameraRate] = useState("48000");
+  const [recorderRate, setRecorderRate] = useState("");
+  const [copied, setCopied] = useState(false);
+
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem(STORE_KEY);
+      if (saved) {
+        const s = JSON.parse(saved) as Record<string, string>;
+        if (s.mode) setMode(s.mode as Mode);
+        setFirstOffset(s.firstOffset ?? "");
+        setSecondOffset(s.secondOffset ?? "");
+        setMinutes(s.minutes ?? "");
+        setOffset(s.offset ?? "");
+        setFrameRate(s.frameRate ?? "24");
+        setCameraRate(s.cameraRate ?? "48000");
+        setRecorderRate(s.recorderRate ?? "");
+      }
+    } catch { /* first visit or blocked storage */ }
+  }, []);
+  useEffect(() => {
+    try {
+      localStorage.setItem(STORE_KEY, JSON.stringify({ mode, firstOffset, secondOffset, minutes, offset, frameRate, cameraRate, recorderRate }));
+    } catch { /* storage may be unavailable */ }
+  }, [mode, firstOffset, secondOffset, minutes, offset, frameRate, cameraRate, recorderRate]);
+
+  const inRange = (value: string, min: number) => num(value) !== null && num(value)! > min;
+  const ready =
+    mode === "claps"
+      ? num(firstOffset) !== null && num(secondOffset) !== null && inRange(minutes, 0)
+      : mode === "offset"
+        ? num(offset) !== null && inRange(frameRate, 0)
+        : inRange(cameraRate, 0) && inRange(recorderRate, 0);
+
+  const drift = num(secondOffset) !== null && num(firstOffset) !== null ? num(secondOffset)! - num(firstOffset)! : null;
+  const takeMinutes = num(minutes);
+  const takeMs = takeMinutes !== null ? takeMinutes * 60000 : null;
+  const driftPerMinute = drift !== null && takeMinutes !== null && takeMinutes > 0 ? drift / takeMinutes : null;
+  const retime = drift !== null && takeMs ? 100 + (drift / takeMs) * 100 : null;
+  const ppm = driftPerMinute !== null ? (driftPerMinute / 60000) * 1e6 : null;
+  const atempo = retime !== null ? retime / 100 : null;
+  const shiftMs = num(offset);
+  const shiftFrames = shiftMs !== null && num(frameRate) ? (shiftMs / 1000) * num(frameRate)! : null;
+  const ratePpm = num(cameraRate) !== null && num(recorderRate) !== null && num(cameraRate)! > 0
+    ? ((num(recorderRate)! - num(cameraRate)!) / num(cameraRate)!) * 1e6
+    : null;
+  const rateMsPerMinute = ratePpm !== null ? (ratePpm / 1e6) * 60000 : null;
+
+  const run = () => { setCopied(false); };
+
+  const zeroDrift = mode === "claps" && drift === 0;
+  const hasResult = mode === "claps" ? retime !== null && drift !== null : mode === "offset" ? shiftMs !== null : ratePpm !== null;
+  const state: "idle" | "error" | "success" = !ready ? "idle" : zeroDrift ? "error" : hasResult ? "success" : "idle";
+
+  const ffmpeg =
+    mode === "claps" && atempo !== null
+      ? `ffmpeg -i take.wav -filter:a atempo=${fmt(atempo, 4)} -vn fixed-take.wav`
+      : mode === "offset" && shiftMs !== null
+        ? `ffmpeg -i take.wav -af "adelay=${shiftMs > 0 ? "-" : ""}|all=1" -vn fixed-take.wav`
+        : null;
+
+  const copyCommand = async () => {
+    if (!ffmpeg) return;
+    try {
+      await navigator.clipboard.writeText(ffmpeg);
+      setCopied(true);
+    } catch { /* clipboard unavailable */ }
+  };
+
+  const numberField = (label: string, value: string, onChange: (v: string) => void, unit: string, inputId: string) => (
+    <Field label={label} htmlFor={inputId}>
+      <div className="adc-input-wrap">
+        <input id={inputId} className="ss-input adc-input" type="number" inputMode="decimal" min="0" step="any"
+          value={value} onChange={(event) => onChange(event.target.value)} />
+        <span className="adc-unit">{unit}</span>
+      </div>
+    </Field>
+  );
+
+  const input = (
+    <div className="adc-controls">
+      <fieldset className="adc-modes">
+        <legend className="adc-legend">{strings.modeLabel}</legend>
+        <div className="adc-mode-row" role="radiogroup" aria-label={strings.modeLabel}>
+          {([["claps", strings.modeClaps], ["offset", strings.modeOffset], ["ppm", strings.modePpm]] as const).map(([value, label]) => (
+            <label key={value} className="adc-mode" data-checked={mode === value ? "" : undefined}>
+              <input type="radio" name="adc-mode" value={value} checked={mode === value}
+                onChange={() => { setMode(value); run(); }} className="adc-mode-input" />
+              {label}
+            </label>
+          ))}
+        </div>
+      </fieldset>
+      {mode === "claps" ? (
+        <Fields>
+          {numberField(strings.firstClap, firstOffset, setFirstOffset, strings.milliseconds, "adc-first")}
+          {numberField(strings.secondClap, secondOffset, setSecondOffset, strings.milliseconds, "adc-second")}
+          {numberField(strings.minutes, minutes, setMinutes, strings.minutesUnit, "adc-minutes")}
+        </Fields>
+      ) : mode === "offset" ? (
+        <Fields>
+          {numberField(strings.offset, offset, setOffset, strings.milliseconds, "adc-offset")}
+          {numberField(strings.frameRate, frameRate, setFrameRate, strings.framesUnit, "adc-rate")}
+        </Fields>
+      ) : (
+        <Fields>
+          {numberField(strings.cameraRate, cameraRate, setCameraRate, strings.hertz, "adc-camera")}
+          {numberField(strings.recorderRate, recorderRate, setRecorderRate, strings.hertz, "adc-recorder")}
+        </Fields>
+      )}
+      <PrimaryAction
+        type="button"
+        disabled={!ready}
+        hint={strings.calculateNotReady}
+        className="adc-calculate"
+        onClick={run}
+      >
+        {strings.calculate}
+      </PrimaryAction>
+      <p className="adc-stored">{strings.storedNote}</p>
+    </div>
+  );
+
+  const result =
+    state === "idle" ? null
+    : zeroDrift ? (
+      <div className="adc-result" data-state="empty">
+        <h3 className="adc-result-title">{strings.zeroDriftTitle}</h3>
+        <p>{strings.zeroDriftBody}</p>
+        <button type="button" className="ss-secondary adc-switch" onClick={() => setMode("offset")}>{strings.zeroDriftSwitch}</button>
+      </div>
+    ) : mode === "claps" && retime !== null ? (
+      <div className="adc-result" data-state="result">
+        <div className="adc-hero-figure">
+          <span className="adc-figure-value">{fmt(retime, 4)}%</span>
+          <span className="adc-figure-label">{strings.retime}</span>
+        </div>
+        <dl className="adc-readouts">
+          <div><dt>{strings.driftPerMinute}</dt><dd>{fmt(driftPerMinute!, 2)} {strings.milliseconds}</dd></div>
+          <div><dt>{strings.totalDrift}</dt><dd>{fmt(drift!, 0)} {strings.milliseconds}</dd></div>
+          <div><dt>{strings.clockMismatch}</dt><dd>{fmt(ppm!, 1)} ppm</dd></div>
+          <div><dt>{strings.atempo}</dt><dd>{fmt(atempo!, 4)}</dd></div>
+        </dl>
+        <p className="adc-help">{strings.retimeHelp}</p>
+        {ffmpeg ? (
+          <div className="adc-ffmpeg">
+            <h4>{strings.ffmpegTitle}</h4>
+            <code className="adc-command">{ffmpeg}</code>
+            <button type="button" className="ss-secondary adc-copy" onClick={copyCommand}>{copied ? strings.copied : strings.copy}</button>
+          </div>
+        ) : null}
+      </div>
+    ) : mode === "offset" && shiftMs !== null ? (
+      <div className="adc-result" data-state="result">
+        <div className="adc-hero-figure">
+          <span className="adc-figure-value">{fmt(Math.abs(shiftMs), 0)} {strings.milliseconds} {shiftMs >= 0 ? strings.directionEarlier : strings.directionLater}</span>
+          <span className="adc-figure-label">{strings.shift}</span>
+        </div>
+        <dl className="adc-readouts">
+          <div><dt>{strings.frames}</dt><dd>{fmt(Math.abs(shiftFrames!), 2)} {strings.framesUnit}</dd></div>
+        </dl>
+        <p className="adc-help">{strings.shiftHelp}</p>
+      </div>
+    ) : ratePpm !== null ? (
+      <div className="adc-result" data-state="result">
+        <div className="adc-hero-figure">
+          <span className="adc-figure-value">{fmt(ratePpm, 0)} ppm</span>
+          <span className="adc-figure-label">{strings.clockMismatch}</span>
+        </div>
+        <dl className="adc-readouts">
+          <div><dt>{strings.driftPerMinute}</dt><dd>{fmt(rateMsPerMinute!, 2)} {strings.milliseconds}</dd></div>
+          <div><dt>{strings.totalDrift}</dt><dd>{fmt(rateMsPerMinute! * 60, 2)} {strings.milliseconds} / 1 h</dd></div>
+        </dl>
+        <p className="adc-help">{strings.mismatchHelp}</p>
+      </div>
+    ) : null;
+
+  return (
+    <div data-capability="drift-fix" data-operation="drift-fix">
+    <ToolFrame id={id} label={strings.label} input={input} result={result} state={state === "error" ? "error" : state} error={zeroDrift ? "zero_drift" : undefined} className="adc-frame">
+      <p className="adc-sample-row" data-shipsite-sample="">
+        <span className="adc-sample-title">{strings.sampleTitle}</span>
+        <button type="button" className="ss-secondary" data-demo-sample=""
+          onClick={() => { setMode("claps"); setFirstOffset("0"); setSecondOffset("720"); setMinutes("30"); run(); }}>
+          {strings.sampleAction}
+        </button>
+        <span className="adc-sample-note">{strings.sampleNote}</span>
+      </p>
+    </ToolFrame>
+    </div>
+  );
+}
