@@ -218,7 +218,7 @@ export default function DriftCalculator({ strings, id }: { strings: Strings; id:
     ) : null;
 
   return (
-    <div data-capability="drift-fix" data-operation="drift-fix">
+    <div data-capability="drift-fix" data-operation="drift-fix" data-state={state} data-tool-output={result !== null ? "" : undefined}>
     <ToolFrame id={id} label={strings.label} input={input} result={result} state={state === "error" ? "error" : state} error={zeroDrift ? "zero_drift" : undefined} className="adc-frame">
       <p className="adc-sample-row" data-shipsite-sample="">
         <span className="adc-sample-title">{strings.sampleTitle}</span>
