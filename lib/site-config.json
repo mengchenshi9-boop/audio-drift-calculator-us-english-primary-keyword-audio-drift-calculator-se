@@ -182,6 +182,17 @@
       "copyContractRef": "copy:8e2ea7ad6dd1c1fe5970e94ce61bd853667e6f41b982b29bac890558a0c27b38",
       "verdict": "not_applicable",
       "lastModified": "2026-12-25"
+    },
+    {
+      "path": "/fix-audio-drift-ffmpeg/",
+      "contentKey": "fix-audio-drift-ffmpeg",
+      "role": "guide",
+      "title": "Fix Audio Sync Drift with FFmpeg — Copy-Paste Commands",
+      "description": "Copy-paste FFmpeg commands to fix audio sync drift: tell proportional drift from a fixed offset, measure two claps, retime with atempo, shift with adelay, and verify.",
+      "index": true,
+      "navLabel": "FFmpeg fix",
+      "lastModified": "2026-12-25",
+      "canonical": "/fix-audio-drift-ffmpeg/"
     }
   ],
   "nav": [
@@ -885,6 +896,10 @@
         {
           "label": "Audio Drift Formula",
           "href": "/audio-drift-calculator-formula/"
+        },
+        {
+          "label": "FFmpeg fix",
+          "href": "/fix-audio-drift-ffmpeg/"
         }
       ]
     },

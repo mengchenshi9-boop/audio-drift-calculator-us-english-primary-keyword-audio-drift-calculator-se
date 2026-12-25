@@ -10,6 +10,7 @@ import CookiesPage from "./CookiesPage";
 import PrivacyPage from "./PrivacyPage";
 import TermsPage from "./TermsPage";
 import FormulaGuidePage from "./FormulaGuidePage";
+import FfmpegGuidePage from "./FfmpegGuidePage";
 
 // AUTO-COMPOSED by the per-route native authoring pass — entries are
 // merged per route from each accepted patch; hand edits are overwritten.
@@ -28,5 +29,6 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/privacy/": PrivacyPage,
   "/terms/": TermsPage,
   "/audio-drift-calculator-formula/": FormulaGuidePage,
+  "/fix-audio-drift-ffmpeg/": FfmpegGuidePage,
 };
 
