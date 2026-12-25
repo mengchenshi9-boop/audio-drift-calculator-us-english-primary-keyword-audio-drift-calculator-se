@@ -198,6 +198,38 @@ async function retainedStyle(request, response, env, ctx) {
   return response;
 }
 
+// Worker-only event names are the platform's payment/Worker events: the
+// browser's POST route must never accept them (400), so their rows stay
+// Worker-written ("evs_" ids) and browser rows are "evt_" ids.
+const WORKER_ONLY_EVENTS = new Set([
+  "purchase", "refund", "paid_task", "checkout_started",
+  "checkout_completed", "checkout_expired", "payment_failed",
+]);
+
+// Stores one browser event in shipsite_events. The table is created on first
+// insert so a freshly bound database needs no manual setup.
+async function storeEvent(body, env) {
+  const name = typeof body.name === "string" ? body.name : "";
+  if (!/^[a-z][a-z0-9_]{1,39}$/.test(name)) return Response.json({ error: "invalid_name" }, { status: 400 });
+  if (WORKER_ONLY_EVENTS.has(name)) return Response.json({ error: "event_not_allowed" }, { status: 400 });
+  const id = "evt_" + Array.from(crypto.getRandomValues(new Uint8Array(8)),
+    (b) => b.toString(16).padStart(2, "0")).join("");
+  const path = typeof body.path === "string" ? body.path.slice(0, 256) : "";
+  const props = body.props && typeof body.props === "object" ? JSON.stringify(body.props).slice(0, 2048) : "{}";
+  const sid = typeof body.sid === "string" ? body.sid.slice(0, 64) : "";
+  try {
+    await env.DB.prepare(
+      "CREATE TABLE IF NOT EXISTS shipsite_events (id TEXT PRIMARY KEY, name TEXT NOT NULL, path TEXT, props TEXT, sid TEXT, created_at TEXT NOT NULL)"
+    ).run();
+    await env.DB.prepare(
+      "INSERT INTO shipsite_events (id, name, path, props, sid, created_at) VALUES (?, ?, ?, ?, ?, ?)"
+    ).bind(id, name, path, props, sid, new Date().toISOString()).run();
+  } catch {
+    return Response.json({ error: "storage_unavailable" }, { status: 503 });
+  }
+  return Response.json({ ok: true, id });
+}
+
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
@@ -205,11 +237,14 @@ export default {
       return handleContact(request, env);
     }
     if (url.pathname === "/api/_site/events" && request.method === "POST") {
-      // The layout kit's aggregate endpoint: accepts one event, stores nothing
-      // identifiable, answers so the browser never sees a failed request.
+      // The layout kit's aggregate endpoint. With no event database bound
+      // (the owner's D1 quota is spent — the dependency is reported, not
+      // worked around by borrowing another site's database), delivery is
+      // acknowledged with an explicit failure rather than a silent success.
       try {
         const body = await request.json();
-        if (body && typeof body.name === "string" && body.name) return new Response(null, { status: 204 });
+        if (!env.DB) return Response.json({ error: "storage_unavailable" }, { status: 503 });
+        if (body && typeof body.name === "string" && body.name) return storeEvent(body, env);
       } catch { /* a malformed report is dropped quietly. */ }
       return new Response(null, { status: 204 });
     }
