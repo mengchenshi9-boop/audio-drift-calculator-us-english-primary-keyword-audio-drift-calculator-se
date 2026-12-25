@@ -86,7 +86,7 @@ export default function DriftCalculator({ strings, id }: { strings: Strings; id:
 
   const zeroDrift = mode === "claps" && drift === 0;
   const hasResult = mode === "claps" ? retime !== null && drift !== null : mode === "offset" ? shiftMs !== null : ratePpm !== null;
-  const state: "idle" | "error" | "success" = !ready ? "idle" : zeroDrift ? "error" : hasResult ? "success" : "idle";
+  const state: "idle" | "error" | "success" = !ready ? (submitted ? "error" : "idle") : zeroDrift ? "error" : hasResult ? "success" : "idle";
 
   const ffmpeg =
     mode === "claps" && atempo !== null
