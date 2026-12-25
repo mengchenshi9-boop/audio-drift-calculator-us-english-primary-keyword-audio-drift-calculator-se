@@ -86,8 +86,29 @@ export default function HomePage({ content, config }: NativeRouteProps) {
         }
       >
         <DriftCalculator strings={strings.tool} id="tool" />
-        {toolSection ? <input type="hidden" value={toolSection.id} readOnly aria-hidden="true" /> : null}
       </HeroTool>
+
+      {/* The copy's "tool" section renders after the calculator itself: the
+          tool owns the first screen (id "tool"), its explanatory section
+          follows under its own anchor so ids stay unique. */}
+      {toolSection ? (
+        <Section
+          id="drift-fixes"
+          title={toolSection.title}
+          aside={
+            <figure className="adc-figure" aria-label="The site's three example clock pairs, drawn as offset pair icons">
+              <img src="/images/entities/pair-48000-48048.svg" alt="" width={220} height={80} loading="lazy" />
+              <img src="/images/entities/pair-48048-48000.svg" alt="" width={220} height={80} loading="lazy" />
+              <img src="/images/entities/pair-23976-24.svg" alt="" width={220} height={80} loading="lazy" />
+              <figcaption className="adc-figure-caption">The clock pairs in the table below, drawn as offset pairs.</figcaption>
+            </figure>
+          }
+        >
+          {toolSection.body ? <RichText text={toolSection.body} id={toolSection.id} /> : null}
+          {toolSection.items?.length ? <Points items={toolSection.items} /> : null}
+          {toolSection.table ? <DocTable table={toolSection.table} id={toolSection.id} /> : null}
+        </Section>
+      ) : null}
 
       {rest.map(renderSection)}
 

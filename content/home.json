@@ -119,7 +119,7 @@
     {
       "id": "formula",
       "title": "The formula behind the result",
-      "body": "One formula governs every result on this page. Drift from a clock mismatch grows linearly: a 1,000 ppm mismatch is 0.1% of the running time, so a 20-minute take finishes 1.2 seconds apart.",
+      "body": "One formula governs every result on this page. Drift from a clock mismatch grows linearly: a 1,000 ppm mismatch is 0.1% of the running time, so a 20-minute take finishes 1.2 seconds apart. The linear relation behind that number is the same one the [virt.tools sync-drift explainer](https://virt.tools/tools/audio-sync-drift-calculator/) walks through for clock mismatches.",
       "items": [
         {
           "title": "Playback rate correction",
@@ -196,7 +196,7 @@
         },
         {
           "title": "Or retime with FFmpeg",
-          "body": "atempo converts the percentage to a factor: 100.04% becomes 1.0004, so ffmpeg -i take.wav -af atempo=1.0004 out.wav. FFmpeg's atempo accepts factors between 0.5 and 100; chain two filters for corrections outside that range."
+          "body": "atempo converts the percentage to a factor: 100.04% becomes 1.0004, so ffmpeg -i take.wav -af atempo=1.0004 out.wav. FFmpeg's [atempo filter documentation](https://ffmpeg.org/ffmpeg-filters.html#atempo) lists the factors it accepts, 0.5 to 100; chain two filters for corrections outside that range."
         },
         {
           "title": "Shift for a fixed offset",
