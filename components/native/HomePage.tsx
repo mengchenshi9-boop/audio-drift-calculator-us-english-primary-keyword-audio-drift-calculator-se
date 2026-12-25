@@ -7,6 +7,7 @@ import type { NativeRouteProps } from "./registry";
 import DriftCalculator from "./DriftCalculator";
 import { RichText } from "./doc";
 import { uiStringsFor } from "@/lib/ui-strings";
+import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 
 type SectionLike = {
   id: string;
@@ -38,6 +39,8 @@ export default function HomePage({ content, config }: NativeRouteProps) {
 
   return (
     <>
+      <SiteHeader config={config} />
+      <main id="main">
       <HeroTool
         id="tool"
         title={content.h1}
@@ -66,6 +69,8 @@ export default function HomePage({ content, config }: NativeRouteProps) {
           </a>
         }
       />
+      </main>
+      <SiteFooter config={config} />
     </>
   );
 }

@@ -3,16 +3,18 @@
 // kit's (Header / Footer in components/Layout.tsx). Nav and footer groups come
 // from lib/site-config.json; the current page's link carries aria-current.
 
+"use client";
+
+import { usePathname } from "next/navigation";
 import { Header, Footer, Brand } from "@/components/Layout";
-import { siteConfig } from "@/lib/site-config";
+import type { SiteConfig } from "@/lib/site-config";
 import { uiStringsFor } from "@/lib/ui-strings";
 
 function normalize(path: string): string {
   return path.endsWith("/") && path !== "/" ? path.slice(0, -1) : path;
 }
 
-function navLinks(routePath?: string) {
-  const config = siteConfig;
+function navLinks(config: SiteConfig, routePath?: string) {
   const current = normalize(routePath ?? "");
   const seen = new Set<string>();
   const links: React.ReactNode[] = [];
@@ -34,20 +36,19 @@ function navLinks(routePath?: string) {
   return links;
 }
 
-export function SiteHeader({ routePath }: { routePath?: string }) {
-  const config = siteConfig;
+export function SiteHeader({ config, currentPath }: { config: SiteConfig; currentPath?: string }) {
+  const pathname = usePathname();
   const strings = uiStringsFor(config.language);
   return (
     <Header
       brand={<Brand name={config.brandName ?? config.title} logo={config.brandLogo} />}
-      links={navLinks(routePath)}
+      links={navLinks(config, currentPath ?? pathname ?? undefined)}
       menuLabel={strings.chrome.menu}
     />
   );
 }
 
-export function SiteFooter() {
-  const config = siteConfig;
+export function SiteFooter({ config }: { config: SiteConfig }) {
   const strings = uiStringsFor(config.language);
   return (
     <Footer

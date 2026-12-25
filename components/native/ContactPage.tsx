@@ -11,7 +11,7 @@ export default function ContactPage({ content, config }: NativeRouteProps) {
   const other = sections.filter((section) => section.id !== "form");
   return (
     <>
-      <SiteHeader routePath="/contact/" />
+      <SiteHeader config={config} currentPath="/contact/" />
       <main id="main" className="doc-page">
         <h1>{content.h1}</h1>
         <RichText text={content.heroText} id="hero" />
@@ -24,7 +24,7 @@ export default function ContactPage({ content, config }: NativeRouteProps) {
           </section>
         ) : null}
       </main>
-      <SiteFooter />
+      <SiteFooter config={config} />
     </>
   );
 }
