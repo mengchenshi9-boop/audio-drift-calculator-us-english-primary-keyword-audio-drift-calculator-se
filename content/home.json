@@ -35,7 +35,7 @@
         }
       ],
       "table": {
-        "caption": "Common clock pairs and how far they drift. A 0.1% mismatch (1,000 ppm) is 3.6 seconds after one hour.",
+        "caption": "For audio, read the arrow as actual capture rate → playback rate. Playback interprets the same samples at the second rate without resampling. For one hour of reference time, drift in seconds = 3600 × (capture rate ÷ playback rate − 1). Positive means late; negative means early.",
         "columns": [
           "Clock pair",
           "Mismatch (ppm)",
@@ -45,10 +45,10 @@
         "rows": [
           {
             "cells": [
-              "48 kHz vs 48.048 kHz",
-              "+1,000",
-              "60 ms",
-              "3.6 s"
+              "48 kHz → 48.048 kHz",
+              "≈−999.001",
+              "≈−59.9401 ms",
+              "≈−3.5964 s early"
             ],
             "status": "working",
             "recordKey": "pair-48000-48048",
@@ -61,10 +61,10 @@
           },
           {
             "cells": [
-              "48.048 kHz vs 48 kHz",
-              "−1,000",
-              "−60 ms",
-              "−3.6 s"
+              "48.048 kHz → 48 kHz",
+              "+1,000",
+              "+60 ms",
+              "+3.6 s late"
             ],
             "status": "working",
             "recordKey": "pair-48048-48000",
