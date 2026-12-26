@@ -36,6 +36,12 @@ export type UiStrings = {
     sampleAction: string;
     sampleNote: string;
     retime: string;
+    durationMultiplier: string;
+    anchorNote: string;
+    clapConvention: string;
+    noShift: string;
+    noShiftBody: string;
+    secondsUnit: string;
     driftPerMinute: string;
     totalDrift: string;
     clockMismatch: string;
@@ -101,10 +107,16 @@ const en: UiStrings = {
     calculate: "Calculate the retime",
     calculateNotReady: "Enter every measurement above",
     reset: "Reset",
-    sampleTitle: "Example: claps 720 ms apart across a 30-minute take",
+    sampleTitle: "Example: two claps 30 minutes apart, the second 720 ms later than the first",
     sampleAction: "Run this example",
     sampleNote: "Sample measurement, the result below comes from the real calculator.",
-    retime: "Retime the audio to",
+    retime: "Playback speed",
+    durationMultiplier: "Duration multiplier",
+    anchorNote: "Your first offset is not 0: first shift the audio by the first offset to anchor the first clap, then apply the playback speed. A speed change alone cannot remove a nonzero first offset.",
+    clapConvention: "Convention: a positive offset means the external audio is later than picture.",
+    noShift: "No shift needed",
+    noShiftBody: "The audio is already in sync — no shift needed.",
+    secondsUnit: "s",
     driftPerMinute: "Drift per minute",
     totalDrift: "Total drift over the take",
     clockMismatch: "Clock mismatch",
@@ -125,7 +137,7 @@ const en: UiStrings = {
     resultLabel: "Result",
     storedNote: "Your last inputs are kept in this browser only, so a refresh does not lose them.",
     closingNote: "No upload, no account: every number is computed in your browser, and nothing you type leaves this page.",
-    retimeHelp: "Stretch or shrink the audio clip to this percentage and it stays in step for the whole take.",
+    retimeHelp: "Set the clip's playback speed to this percentage so it stays in step for the whole take; the duration multiplier shows how much the clip's length changes.",
     driftHelp: "How far the audio falls behind (or runs ahead) each minute.",
     mismatchHelp: "How far the recorded clock sits from the true clock, in parts per million.",
     shiftHelp: "One fixed move; the offset does not grow over the take.",

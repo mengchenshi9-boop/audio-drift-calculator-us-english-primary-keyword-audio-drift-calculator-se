@@ -23,7 +23,9 @@ const num = (text: string) => {
 };
 const fmt = (value: number, digits = 2) => {
   const fixed = value.toFixed(digits);
-  return fixed.replace(/\.?0+$/, "") || "0";
+  // Trim trailing zeros of the fractional part only — never the integer part.
+  const trimmed = fixed.includes(".") ? fixed.replace(/0+$/, "").replace(/\.$/, "") : fixed;
+  return trimmed === "" || trimmed === "-" ? "0" : trimmed;
 };
 
 export default function DriftCalculator({ strings, id }: { strings: Strings; id: string }) {
@@ -75,7 +77,13 @@ export default function DriftCalculator({ strings, id }: { strings: Strings; id:
   const retime = drift !== null && takeMs ? 100 + (drift / takeMs) * 100 : null;
   const ppm = driftPerMinute !== null ? (driftPerMinute / 60000) * 1e6 : null;
   const atempo = retime !== null ? retime / 100 : null;
+  const durationMultiplier = retime !== null ? (100 / retime) * 100 : null;
   const shiftMs = num(offset);
+  const shiftDisplay = shiftMs !== null
+    ? Math.abs(shiftMs) >= 1000
+      ? `${fmt(Math.abs(shiftMs) / 1000, 3)} ${strings.secondsUnit}`
+      : `${fmt(Math.abs(shiftMs), 0)} ${strings.milliseconds}`
+    : null;
   const shiftFrames = shiftMs !== null && num(frameRate) ? (shiftMs / 1000) * num(frameRate)! : null;
   const ratePpm = num(cameraRate) !== null && num(recorderRate) !== null && num(cameraRate)! > 0
     ? ((num(recorderRate)! - num(cameraRate)!) / num(cameraRate)!) * 1e6
@@ -92,7 +100,7 @@ export default function DriftCalculator({ strings, id }: { strings: Strings; id:
     mode === "claps" && atempo !== null
       ? `ffmpeg -i take.wav -filter:a atempo=${fmt(atempo, 4)} -vn fixed-take.wav`
       : mode === "offset" && shiftMs !== null
-        ? `ffmpeg -i take.wav -af "adelay=${shiftMs > 0 ? "-" : ""}|all=1" -vn fixed-take.wav`
+        ? `ffmpeg -i take.wav -af "adelay=${Math.abs(shiftMs)}|all=1" -vn fixed-take.wav`
         : null;
 
   const copyCommand = async () => {
@@ -103,10 +111,10 @@ export default function DriftCalculator({ strings, id }: { strings: Strings; id:
     } catch { /* clipboard unavailable */ }
   };
 
-  const numberField = (label: string, value: string, onChange: (v: string) => void, unit: string, inputId: string) => (
+  const numberField = (label: string, value: string, onChange: (v: string) => void, unit: string, inputId: string, min?: string) => (
     <Field label={label} htmlFor={inputId}>
       <div className="adc-input-wrap">
-        <input id={inputId} className="ss-input adc-input" type="number" inputMode="decimal" min="0" step="any"
+        <input id={inputId} className="ss-input adc-input" type="number" inputMode="decimal" min={min} step="any"
           value={value} onChange={(event) => onChange(event.target.value)} />
         <span className="adc-unit">{unit}</span>
       </div>
@@ -135,7 +143,7 @@ export default function DriftCalculator({ strings, id }: { strings: Strings; id:
         </Fields>
       ) : mode === "offset" ? (
         <Fields>
-          {numberField(strings.offset, offset, setOffset, strings.milliseconds, "adc-offset")}
+          {numberField(strings.offset, offset, setOffset, strings.milliseconds, "adc-offset", undefined)}
           {numberField(strings.frameRate, frameRate, setFrameRate, strings.framesUnit, "adc-rate")}
         </Fields>
       ) : (
@@ -182,7 +190,10 @@ export default function DriftCalculator({ strings, id }: { strings: Strings; id:
           <div><dt>{strings.totalDrift}</dt><dd>{fmt(drift!, 0)} {strings.milliseconds}</dd></div>
           <div><dt>{strings.clockMismatch}</dt><dd>{fmt(ppm!, 1)} ppm</dd></div>
           <div><dt>{strings.atempo}</dt><dd>{fmt(atempo!, 4)}</dd></div>
+          <div><dt>{strings.durationMultiplier}</dt><dd>{fmt(durationMultiplier!, 4)}%</dd></div>
         </dl>
+        <p className="adc-help">{strings.clapConvention}</p>
+        {num(firstOffset) !== 0 ? <p className="adc-help">{strings.anchorNote}</p> : null}
         <p className="adc-help">{strings.retimeHelp}</p>
         {ffmpeg ? (
           <div className="adc-ffmpeg">
@@ -192,10 +203,15 @@ export default function DriftCalculator({ strings, id }: { strings: Strings; id:
           </div>
         ) : null}
       </div>
+    ) : mode === "offset" && shiftMs === 0 ? (
+      <div className="adc-result" data-state="result" data-tool-output="">
+        <h3 className="adc-result-title">{strings.noShift}</h3>
+        <p>{strings.noShiftBody}</p>
+      </div>
     ) : mode === "offset" && shiftMs !== null ? (
       <div className="adc-result" data-state="result" data-tool-output="">
         <div className="adc-hero-figure">
-          <span className="adc-figure-value">{fmt(Math.abs(shiftMs), 0)} {strings.milliseconds} {shiftMs >= 0 ? strings.directionEarlier : strings.directionLater}</span>
+          <span className="adc-figure-value">{shiftDisplay} {shiftMs > 0 ? strings.directionEarlier : strings.directionLater}</span>
           <span className="adc-figure-label">{strings.shift}</span>
         </div>
         <dl className="adc-readouts">
