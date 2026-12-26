@@ -51,6 +51,19 @@ export default function HomePage({ content, config }: NativeRouteProps) {
 
   const renderSection = (section: SectionLike) => {
     const items: readonly Point[] = section.steps ?? section.items ?? [];
+    if (section.id === "formula") {
+      return (
+        <Section key={section.id} id={section.id} title={section.title}>
+          {section.body ? <RichText text={section.body} id={section.id} /> : null}
+          <p><a href="/audio-drift-calculator-formula/">Audio drift calculator formula guide</a></p>
+          <details className="ss-faq-item">
+            <summary>Formulas and worked example</summary>
+            <Points items={items} />
+            {section.table ? <DocTable table={section.table} id={section.id} /> : null}
+          </details>
+        </Section>
+      );
+    }
     return (
       <Section key={section.id} id={section.id} title={section.title} lead={section.lead} aside={section.id === "how-to-measure" ? <OffsetFigure /> : undefined}>
         {section.body ? <RichText text={section.body} id={section.id} /> : null}
