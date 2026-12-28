@@ -14,7 +14,7 @@ _(none yet)_
 _(none yet)_
 
 ## Product decisions
-_(none yet)_
+- 2026-12-28 · 24转23.976仅规划首页原表旁说明，不新增指南或重做工具。 — why: 尚未证明独立需求、低搜索重合和不同答案；保时长且同步不应拉伸。 (from run_2cbcf5c9-c02-design)
 
 ## Open issues
 - 2026-12-25 · Audio Drift Calculator events: no D1 available (owner quota 10/10, verified 2026-12-25); /api/_site/events correctly returns 503 {"error":"storage_unavailable"} and wrangler.toml carries commented-out DB binding + setup  — why: Event delivery repair blocked on owner dependency; re-created attempts fail with quota error each run. (from run_26b08a0b-68a)
