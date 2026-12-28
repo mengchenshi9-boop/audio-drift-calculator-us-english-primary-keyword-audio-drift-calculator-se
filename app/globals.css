@@ -107,10 +107,14 @@
 /* Skip link: first Tab jumps to the main content. */
 .ss-skip {
   position: absolute;
-  left: -9999px;
+  left: 16px;
+  clip-path: inset(50%);
+  pointer-events: none;
   top: 0;
 }
 .ss-skip:focus {
+  clip-path: none;
+  pointer-events: auto;
   left: 16px;
   top: 16px;
   z-index: 60;
@@ -137,7 +141,7 @@
 .adc-result[data-state=result] { animation: show-reading .18s ease-out; }
 @keyframes show-reading { from { opacity:0; transform:translateY(6px) } }
 @media(prefers-reduced-motion:reduce) { .adc-result[data-state=result] { animation:none } }
-.doc-page { max-width:min(82ch,calc(100% - 40px)); margin-inline:auto; padding-block:clamp(28px,5vw,72px); }
+.doc-page { max-width:min(82ch,100%); margin-inline:auto; padding-block:clamp(28px,5vw,72px); }
 .doc-page [data-shipsite-contact] { padding:clamp(16px,3vw,32px); margin-block:24px; }
 .doc-page :is(h1,h2) { text-wrap:balance; }
 .doc-page p { text-wrap:pretty; line-height:1.6; }
