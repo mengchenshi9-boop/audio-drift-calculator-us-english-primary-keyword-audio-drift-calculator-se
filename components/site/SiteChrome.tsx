@@ -23,7 +23,7 @@ function navLinks(config: SiteConfig, routePath?: string) {
     if (seen.has(path)) return;
     seen.add(path);
     links.push(
-      <a key={key} href={href} aria-current={path === current ? "page" : undefined}>
+      <a key={key} href={href} className="drift-nav-link" aria-current={path === current ? "page" : undefined}>
         {label}
       </a>,
     );

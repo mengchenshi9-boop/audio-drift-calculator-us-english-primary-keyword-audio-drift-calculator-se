@@ -10,6 +10,7 @@ export default function FormulaGuidePage({ content, config }: NativeRouteProps) 
         <h1>{content.h1}</h1>
         <RichText text={content.heroText} id="hero" />
         <DocSections sections={content.sections} />
+        <a className="doc-return" href="/#tool">{config.brandName ?? config.title}</a>
       </main>
       <SiteFooter config={config} />
     </>

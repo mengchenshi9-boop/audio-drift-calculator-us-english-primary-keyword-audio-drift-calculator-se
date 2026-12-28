@@ -126,3 +126,21 @@
   opacity: 0.72;
   margin-top: 2rem;
 }
+
+/* Keep timing measurements on a single scale, including the worked examples. */
+.adc-frame, .doc-page [data-shipsite-contact] { background: #fff; border-radius: 12px; color: #102e36; }
+.adc-readouts, .adc-hero-figure, .doc-page table { font-variant-numeric: tabular-nums; }
+.adc-readouts { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,155px),1fr)); gap:16px; }
+.adc-readouts dd { margin:0; font-size:1.25rem; font-weight:bold; }
+.adc-hero-figure { display:flex; flex-wrap:wrap; gap:12px; align-items:baseline; }
+.adc-figure-value { color:#064957; font-size:clamp(2.25rem,5vw,4rem); line-height:1.1; font-weight:700; }
+.adc-result[data-state=result] { animation: show-reading .18s ease-out; }
+@keyframes show-reading { from { opacity:0; transform:translateY(6px) } }
+@media(prefers-reduced-motion:reduce) { .adc-result[data-state=result] { animation:none } }
+.doc-page { max-width:min(82ch,calc(100% - 40px)); margin-inline:auto; padding-block:clamp(28px,5vw,72px); }
+.doc-page [data-shipsite-contact] { padding:clamp(16px,3vw,32px); margin-block:24px; }
+.doc-page :is(h1,h2) { text-wrap:balance; }
+.doc-page p { text-wrap:pretty; line-height:1.6; }
+.doc-page code { overflow-wrap:anywhere; }
+.doc-return, header a[aria-current=page] { text-decoration: underline; text-underline-offset: .25em; }
+.doc-return { display:inline-block; padding-block:12px; font-weight:bold; }

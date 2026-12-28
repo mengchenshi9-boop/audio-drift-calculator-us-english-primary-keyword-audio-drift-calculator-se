@@ -13,13 +13,6 @@ export default function FfmpegGuidePage({ content, config }: NativeRouteProps) {
         <h1>{content.h1}</h1>
         <RichText text={content.heroText} id="hero" />
         <DocSections sections={content.sections} />
-        <Section id="related-guides" title="Related guide">
-          <p>
-            Need the correction factor itself before you retime anything?{" "}
-            <a href="/audio-drift-calculator-formula/">The audio drift formula</a> works the percentage
-            out from two measured sync points, with the worked example behind the numbers this page retimes.
-          </p>
-        </Section>
         {content.faq?.length ? (
           <Section id="faq" title="Frequently asked questions">
             <Faq items={content.faq.map((entry) => ({ question: entry.question, answer: entry.answer }))} />

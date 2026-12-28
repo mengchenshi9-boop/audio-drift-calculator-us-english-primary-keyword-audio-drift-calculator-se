@@ -32,6 +32,7 @@ export type UiStrings = {
     calculate: string;
     calculateNotReady: string;
     reset: string;
+    undoSample: string;
     sampleTitle: string;
     sampleAction: string;
     sampleNote: string;
@@ -108,8 +109,9 @@ const en: UiStrings = {
     calculateNotReady: "Enter every measurement above",
     reset: "Reset",
     sampleTitle: "Example: two claps 30 minutes apart, the second 720 ms later than the first",
+    undoSample: "Restore my inputs",
     sampleAction: "Run this example",
-    sampleNote: "Sample measurement, the result below comes from the real calculator.",
+    sampleNote: "Playback speed 100.04% (24 ms/min).",
     retime: "Playback speed",
     durationMultiplier: "Duration multiplier",
     anchorNote: "Your first offset is not 0: first shift the audio by the first offset to anchor the first clap, then apply the playback speed. A speed change alone cannot remove a nonzero first offset.",

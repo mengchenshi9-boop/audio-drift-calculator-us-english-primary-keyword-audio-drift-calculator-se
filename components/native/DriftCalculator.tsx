@@ -29,6 +29,7 @@ const fmt = (value: number, digits = 2) => {
 };
 
 export default function DriftCalculator({ strings, id }: { strings: Strings; id: string }) {
+  const [restore, setRestore] = useState<(() => void) | null>(null);
   const [mode, setMode] = useState<Mode>("claps");
   const [firstOffset, setFirstOffset] = useState("0");
   const [secondOffset, setSecondOffset] = useState("720");
@@ -81,8 +82,8 @@ export default function DriftCalculator({ strings, id }: { strings: Strings; id:
   const shiftMs = num(offset);
   const shiftDisplay = shiftMs !== null
     ? Math.abs(shiftMs) >= 1000
-      ? `${fmt(Math.abs(shiftMs) / 1000, 3)} ${strings.secondsUnit}`
-      : `${fmt(Math.abs(shiftMs), 0)} ${strings.milliseconds}`
+      ? `${fmt(Math.abs(shiftMs) / 1000, 9)} ${strings.secondsUnit}`
+      : `${fmt(Math.abs(shiftMs), 6)} ${strings.milliseconds}`
     : null;
   const shiftFrames = shiftMs !== null && num(frameRate) ? (shiftMs / 1000) * num(frameRate)! : null;
   const ratePpm = num(cameraRate) !== null && num(recorderRate) !== null && num(cameraRate)! > 0
@@ -94,7 +95,7 @@ export default function DriftCalculator({ strings, id }: { strings: Strings; id:
 
   const zeroDrift = mode === "claps" && drift === 0;
   const hasResult = mode === "claps" ? retime !== null && drift !== null : mode === "offset" ? shiftMs !== null : ratePpm !== null;
-  const state: "idle" | "error" | "success" = !ready ? (submitted ? "error" : "idle") : zeroDrift ? "error" : hasResult ? "success" : "idle";
+  const state: "idle" | "error" | "success" = submitted && ready && hasResult ? "success" : "idle";
 
   const ffmpeg =
     mode === "claps" && atempo !== null
@@ -129,7 +130,7 @@ export default function DriftCalculator({ strings, id }: { strings: Strings; id:
           {([["claps", strings.modeClaps], ["offset", strings.modeOffset], ["ppm", strings.modePpm]] as const).map(([value, label]) => (
             <label key={value} className="adc-mode" data-checked={mode === value ? "" : undefined}>
               <input type="radio" name="adc-mode" value={value} checked={mode === value}
-                onChange={() => { setMode(value); run(); }} className="adc-mode-input" />
+                onChange={() => { setMode(value); setSubmitted(false); setCopied(false); }} className="adc-mode-input" />
               {label}
             </label>
           ))}
@@ -156,6 +157,7 @@ export default function DriftCalculator({ strings, id }: { strings: Strings; id:
         type="button"
         data-jtbd-action="Two-clap drift correction"
         className="adc-calculate"
+        aria-disabled={!ready}
         onClick={run}
       >
         {strings.calculate}
@@ -174,7 +176,7 @@ export default function DriftCalculator({ strings, id }: { strings: Strings; id:
       </div>
     )
     : zeroDrift ? (
-      <div className="adc-result" data-state="empty">
+      <div className="adc-result" data-state="result" data-tool-output="">
         <h3 className="adc-result-title">{strings.zeroDriftTitle}</h3>
         <p>{strings.zeroDriftBody}</p>
         <button type="button" className="ss-secondary adc-switch" onClick={() => setMode("offset")}>{strings.zeroDriftSwitch}</button>
@@ -187,7 +189,7 @@ export default function DriftCalculator({ strings, id }: { strings: Strings; id:
         </div>
         <dl className="adc-readouts">
           <div><dt>{strings.driftPerMinute}</dt><dd>{fmt(driftPerMinute!, 2)} {strings.milliseconds}</dd></div>
-          <div><dt>{strings.totalDrift}</dt><dd>{fmt(drift!, 0)} {strings.milliseconds}</dd></div>
+          <div><dt>{strings.totalDrift}</dt><dd>{fmt(drift!, 6)} {strings.milliseconds}</dd></div>
           <div><dt>{strings.clockMismatch}</dt><dd>{fmt(ppm!, 1)} ppm</dd></div>
           <div><dt>{strings.atempo}</dt><dd>{fmt(atempo!, 4)}</dd></div>
           <div><dt>{strings.durationMultiplier}</dt><dd>{fmt(durationMultiplier!, 4)}%</dd></div>
@@ -235,12 +237,18 @@ export default function DriftCalculator({ strings, id }: { strings: Strings; id:
 
   return (
     <div data-capability="drift-fix" data-operation="drift-fix" data-state={state} data-tool-output={result !== null ? "" : undefined}>
-    <ToolFrame id={id} label={strings.label} input={input} result={result} state={state === "error" ? "error" : state} error={zeroDrift ? "zero_drift" : undefined} className="adc-frame">
+    <ToolFrame id={id} label={strings.label} input={input} result={result} state={state}  className="adc-frame">
       <p className="adc-sample-row" data-shipsite-sample="">
         <span className="adc-sample-title">{strings.sampleTitle}</span>
         <button type="button" className="ss-secondary" data-demo-sample=""
-          onClick={() => { setMode("claps"); setFirstOffset("0"); setSecondOffset("720"); setMinutes("30"); run(); }}>
-          {strings.sampleAction}
+          onClick={() => {
+            if (restore) { restore(); setRestore(null); return; }
+            setRestore(() => () => {
+              setMode(mode); setFirstOffset(firstOffset); setSecondOffset(secondOffset);
+              setMinutes(minutes); setSubmitted(false); setCopied(false);
+            });
+            setMode("claps"); setFirstOffset("0"); setSecondOffset("720"); setMinutes("30"); run(); }}>
+          {restore ? strings.undoSample : strings.sampleAction}
         </button>
         <span className="adc-sample-note">{strings.sampleNote}</span>
       </p>
