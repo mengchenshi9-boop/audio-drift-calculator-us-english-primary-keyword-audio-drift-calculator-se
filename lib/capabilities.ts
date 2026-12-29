@@ -4,186 +4,70 @@ import { run as formula } from "./capability-ops/formula";
 
 export const capabilityContracts: CapabilityContract[] = [
   {
-    "id": "drift-fix",
-    "title": "Two-clap drift correction",
-    "summary": "From the offsets measured at a start clap and an end clap and the minutes between them, compute the retime percentage that pulls the audio back onto picture.",
+    "id": "drift",
+    "title": "Audio Drift Calculator",
+    "summary": "Estimate total speed from two signed offsets.",
     "operation": "formula",
     "params": {
-      "expression": "100 + (end_offset_ms - start_offset_ms) / (minutes * 60000) * 100",
-      "precision": 4,
+      "expression": "100 * (1 + (last_ms - first_ms) / (minutes * 60000))",
+      "precision": 6,
       "unit": "%"
     },
     "execution": "client",
     "privacy": "in-browser",
-    "privacyNote": "Everything computes in the visitor's browser; no value is uploaded.",
+    "privacyNote": "Calculated in your browser.",
     "inputs": [
       {
-        "id": "start_offset_ms",
+        "id": "first_ms",
         "kind": "number",
-        "label": "Offset at first clap (ms)",
+        "label": "First offset (ms)",
         "required": true
       },
       {
-        "id": "end_offset_ms",
+        "id": "last_ms",
         "kind": "number",
-        "label": "Offset at last clap (ms)",
+        "label": "Last offset (ms)",
         "required": true
       },
       {
         "id": "minutes",
         "kind": "number",
-        "label": "Minutes between claps",
+        "label": "Reference interval (min)",
         "required": true
       }
     ],
     "outputs": [
       {
         "kind": "value",
-        "label": "Retime percentage"
-      },
-      {
-        "kind": "text",
-        "label": "Copy-ready atempo command"
+        "label": "Total speed"
       }
     ],
     "states": {
-      "idle": "Fields hold the worked example (720 ms drift over 30 minutes) and the well shows",
-      "working": "Not applicable: arithmetic completes instantly on every keystroke.",
-      "success": "Big retime figure, drift per minute, direction word, wedge diagram and command r",
-      "error": "A non-numeric or missing field gets a red hint by its own field; the well keeps its last valid result and shows what is",
-      "empty": "Not reachable while the example defaults hold; a visitor who clears a field sees the not-ready state naming what is miss"
+      "idle": "Calculate my drift",
+      "working": "Calculating…",
+      "success": "Total speed",
+      "error": "Check the interval.",
+      "empty": "Enter both offsets and minutes"
     },
     "validation": [
-      {
-        "id": "minutes-nonzero",
-        "rule": "minutes 0",
-        "message": "Enter the minutes between the two claps."
-      }
-    ],
-    "limits": {
-      "maxInputBytes": 1024,
-      "notes": "Pure in-browser arithmetic; values within ±10^9 accepted."
-    },
-    "telemetry": [
-      "task-start",
-      "task-complete",
-      "export"
-    ]
-  },
-  {
-    "id": "fixed-offset",
-    "title": "Fixed offset shift",
-    "summary": "From one measured offset, return the single track shift in milliseconds, frames and direction.",
-    "operation": "formula",
-    "params": {
-      "expression": "offset_ms",
-      "precision": 2,
-      "unit": "ms"
-    },
-    "execution": "client",
-    "privacy": "in-browser",
-    "privacyNote": "Computed in the browser.",
-    "inputs": [
-      {
-        "id": "offset_ms",
-        "kind": "number",
-        "label": "Measured offset (ms)",
-        "required": true
-      }
-    ],
-    "outputs": [
-      {
-        "kind": "value",
-        "label": "Track shift"
-      }
-    ],
-    "states": {
-      "idle": "Example offset pre-filled with its computed shift.",
-      "working": "Instant.",
-      "success": "Shift figure with direction updates live.",
-      "error": "Field hint names the problem.",
-      "empty": "Not-ready state names the missing field."
-    },
-    "validation": [
-      {
-        "id": "offset-required",
-        "rule": "offset_ms is a number",
-        "message": "Enter the offset you measured."
-      }
-    ],
-    "limits": {
-      "maxInputBytes": 1024,
-      "notes": "No range limit; the sign sets direction."
-    },
-    "telemetry": [
-      "task-start",
-      "task-complete",
-      "export"
-    ]
-  },
-  {
-    "id": "clock-ppm",
-    "title": "Clock mismatch (ppm)",
-    "summary": "From a clock difference in ppm and the take length, return drift per minute, total drift and the resample ratio that removes it.",
-    "operation": "formula",
-    "params": {
-      "expression": "ppm_diff * minutes * 60 / 1000",
-      "precision": 2,
-      "unit": "ms"
-    },
-    "execution": "client",
-    "privacy": "in-browser",
-    "privacyNote": "Computed in the browser.",
-    "inputs": [
-      {
-        "id": "ppm_diff",
-        "kind": "number",
-        "label": "Clock difference (ppm)",
-        "required": true
-      },
       {
         "id": "minutes",
-        "kind": "number",
-        "label": "Take length (minutes)",
-        "required": true
-      }
-    ],
-    "outputs": [
-      {
-        "kind": "value",
-        "label": "Total drift (ms)"
-      }
-    ],
-    "states": {
-      "idle": "1,000 ppm over 60 minutes pre-filled: 3,600 ms.",
-      "working": "Instant.",
-      "success": "Drift per minute, total drift and resample ratio update live.",
-      "error": "Field hint names the problem.",
-      "empty": "Not-ready state names the missing field."
-    },
-    "validation": [
-      {
-        "id": "minutes-positive",
-        "rule": "minutes 0",
-        "message": "Enter the take length in minutes."
+        "rule": "Finite inputs and positive reference and recorded spans",
+        "message": "Both spans must be greater than zero."
       }
     ],
     "limits": {
       "maxInputBytes": 1024,
-      "notes": "ppm_diff of 0 yields a zero-drift result, shown as such."
+      "notes": "Finite numbers only"
     },
     "telemetry": [
-      "task-start",
-      "task-complete",
-      "export"
+      "drift-run"
     ]
   }
 ];
 
 export const capabilityRunners: Record<string, CapabilityRunner> = {
-  "drift-fix": formula,
-  "fixed-offset": formula,
-  "clock-ppm": formula,
+  "drift": formula,
 };
 
 export function capabilityById(id?: string): CapabilityContract | undefined {

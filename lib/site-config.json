@@ -1,297 +1,360 @@
 {
-  "title": "Audio Drift Calculator – Fix Audio That Drifts Out of Sync",
-  "description": "Free audio drift calculator: enter two clap offsets and get the stretch factor, fixed offset and a copy-ready FFmpeg atempo command. Runs entirely in your browser.",
+  "title": "Audio Drift Calculator",
+  "description": "Compare two clap offsets to estimate audio drift and check whether a shift or tempo change fits your recording.",
   "brandName": "Audio Drift Calculator",
   "domain": "audio-drift-calculator-us-english-primary-keyword-audio-drift-calculator-se.shipsite-preview.dev",
   "language": "en",
   "locales": [],
   "routes": [
-    {
-      "path": "/",
-      "contentKey": "home",
-      "title": "Audio Drift Calculator – Fix Audio That Drifts Out of Sync",
-      "description": "Free audio drift calculator: measure two clap offsets and get the retime percentage or fixed shift that re-syncs external audio with picture. Runs in your browser.",
-      "index": true,
-      "canonical": "/",
-      "navLabel": "Audio Drift Calculator",
-      "role": "home",
-      "routeArchetype": "home_tool",
-      "indexPolicy": "index",
-      "publicExposure": true,
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/",
-      "coverageMode": "direct_screen",
-      "representativeScreenId": null,
-      "designIrHash": "78a0d71c010e389b0047dc67def3294e86d09b755db4bd22b159acc8ff09e8ee",
-      "requiredStates": [
-        "empty",
-        "selected_or_uploaded",
-        "processing",
-        "success",
-        "validation_error",
-        "runtime_error",
-        "reset"
-      ],
-      "requiredActions": [
-        "select_or_upload",
-        "preview_source",
-        "start_or_confirm_processing",
-        "preview_result",
-        "download",
-        "replace_or_reset"
-      ],
-      "copyContractRef": "copy:c0c47672932b0f1bfbf11e40c25ae38d1ce116f38ac4f1dc96d91c2f5a9a200c",
-      "verdict": "not_applicable",
-      "lastModified": "2026-12-25"
-    },
-    {
-      "path": "/contact/",
-      "contentKey": "contact",
-      "title": "Contact Audio Drift Calculator",
-      "description": "Write to the owner of Audio Drift Calculator: report a result that looks wrong, suggest a mode, or ask a privacy question through the message form.",
-      "index": false,
-      "canonical": "/contact/",
-      "navLabel": "Contact",
-      "role": "contact",
-      "routeArchetype": "article_guide",
-      "indexPolicy": "noindex",
-      "publicExposure": true,
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/contact/",
-      "coverageMode": "inherited_template",
-      "representativeScreenId": null,
-      "designIrHash": "051506a49570d4573f151fb592afcf414c8c1b8dc8386800f484927d920472d4",
-      "requiredStates": [
-        "ready"
-      ],
-      "requiredActions": [
-        "navigate_context",
-        "follow_contextual_cta"
-      ],
-      "copyContractRef": "copy:1da0fa14ad45139927da86632719f83ba826fbe44f750b1cb76128154b1777de",
-      "verdict": "not_applicable",
-      "lastModified": "2026-12-25"
-    },
-    {
-      "path": "/audio-drift-calculator-formula/",
-      "contentKey": "audio-drift-calculator-formula",
-      "title": "Audio Drift Calculator Formula — How to Calculate Audio Sync Drift by Hand",
-      "description": "The audio drift formula explained: drift percentage = (timestamp difference ÷ real elapsed time) × 100, converted to ppm drift and a resample ratio, with a worked 720 ms over 30 minutes example you can check in the calculator.",
-      "index": true,
-      "canonical": "/audio-drift-calculator-formula/",
-      "navLabel": "Drift Formula",
-      "role": "guide",
-      "routeArchetype": "article_guide",
-      "indexPolicy": "index",
-      "publicExposure": true,
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/audio-drift-calculator-formula/",
-      "coverageMode": "inherited_template",
-      "representativeScreenId": null,
-      "designIrHash": null,
-      "requiredStates": [
-        "ready"
-      ],
-      "requiredActions": [
-        "navigate_context",
-        "follow_contextual_cta"
-      ],
-      "copyContractRef": null,
-      "verdict": "not_applicable",
-      "lastModified": "2026-12-25"
-    },
-    {
-      "path": "/privacy/",
-      "contentKey": "privacy",
-      "title": "Privacy Policy – Audio Drift Calculator",
-      "description": "How Audio Drift Calculator handles your data: nothing you type or measure is uploaded, no account is required, and no audio ever leaves your browser.",
-      "index": false,
-      "canonical": "/privacy/",
-      "navLabel": "Privacy",
-      "role": "legal",
-      "routeArchetype": "legal",
-      "indexPolicy": "noindex",
-      "publicExposure": true,
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/privacy/",
-      "coverageMode": "inherited_template",
-      "representativeScreenId": null,
-      "designIrHash": "08b755590acd45c60cddeaf7838ca5e9f8aa503e3f125075a16cc464b622aad5",
-      "requiredStates": [
-        "ready"
-      ],
-      "requiredActions": [
-        "navigate_document",
-        "return_to_product"
-      ],
-      "copyContractRef": "copy:ffac1ac193df1f9f8ae802fe98de93eaf01d8b19f19b0eaf31cc27f56f4c060e",
-      "verdict": "not_applicable",
-      "lastModified": "2026-12-25"
-    },
-    {
-      "path": "/terms/",
-      "contentKey": "terms",
-      "title": "Terms of Use – Audio Drift Calculator",
-      "description": "The terms for using Audio Drift Calculator: free browser use, results provided as-is, and the limits of what a drift calculation can promise for your own footage.",
-      "index": false,
-      "canonical": "/terms/",
-      "navLabel": "Terms",
-      "role": "legal",
-      "routeArchetype": "legal",
-      "indexPolicy": "noindex",
-      "publicExposure": true,
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/terms/",
-      "coverageMode": "inherited_template",
-      "representativeScreenId": null,
-      "designIrHash": "37ce277a56be173e36168a2327b6352dbb8cbe68e6cf591e13e6edc6e97781e1",
-      "requiredStates": [
-        "ready"
-      ],
-      "requiredActions": [
-        "navigate_document",
-        "return_to_product"
-      ],
-      "copyContractRef": "copy:dfc4140dd72b3ff23eb5f897ab900b62a8a041b1ed1a9c641b11071f028e9bd3",
-      "verdict": "not_applicable",
-      "lastModified": "2026-12-25"
-    },
-    {
-      "path": "/cookies/",
-      "contentKey": "cookies",
-      "title": "Cookie Notice – Audio Drift Calculator",
-      "description": "Audio Drift Calculator sets no advertising or tracking cookies. Learn what is stored locally in your browser and how to clear it.",
-      "index": false,
-      "canonical": "/cookies/",
-      "navLabel": "Cookie Notice – Audio Drift Calculator",
-      "routeArchetype": "legal",
-      "indexPolicy": "noindex",
-      "publicExposure": true,
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/cookies/",
-      "coverageMode": "inherited_template",
-      "representativeScreenId": null,
-      "designIrHash": "fa38e56eade45d0aa60b70f8aac0d412df99e4da0ad67793861e13987eda0d4f",
-      "requiredStates": [
-        "ready"
-      ],
-      "requiredActions": [
-        "navigate_document",
-        "return_to_product"
-      ],
-      "copyContractRef": "copy:8e2ea7ad6dd1c1fe5970e94ce61bd853667e6f41b982b29bac890558a0c27b38",
-      "verdict": "not_applicable",
-      "lastModified": "2026-12-25"
-    },
-    {
-      "path": "/fix-audio-drift-ffmpeg/",
-      "contentKey": "fix-audio-drift-ffmpeg",
-      "role": "guide",
-      "title": "Fix Audio Sync Drift with FFmpeg — Copy-Paste Commands",
-      "description": "Copy-paste FFmpeg commands to fix audio sync drift: tell proportional drift from a fixed offset, measure two claps, retime with atempo, shift with adelay, and verify.",
-      "index": true,
-      "navLabel": "FFmpeg fix",
-      "lastModified": "2026-12-25",
-      "canonical": "/fix-audio-drift-ffmpeg/"
-    }
-  ],
+  {
+    "path": "/",
+    "contentKey": "home",
+    "title": "Audio Drift Calculator – Free Sync and Speed Check",
+    "description": "Use Audio Drift Calculator free to estimate a tempo correction from two offsets and check whether the midpoint supports a steady rate.",
+    "index": true,
+    "canonical": "/",
+    "navLabel": "Audio Drift Calculator",
+    "role": "home",
+    "routeArchetype": "home_tool",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/",
+    "coverageMode": "direct_screen",
+    "representativeScreenId": null,
+    "designIrHash": "e0721cab357cb9aa86e3b0c70e516847fa7dd34ac050e5e93362511c0d6d0b0b",
+    "requiredStates": [
+      "empty",
+      "selected_or_uploaded",
+      "processing",
+      "success",
+      "validation_error",
+      "runtime_error",
+      "reset"
+    ],
+    "requiredActions": [
+      "select_or_upload",
+      "preview_source",
+      "start_or_confirm_processing",
+      "preview_result",
+      "download",
+      "replace_or_reset"
+    ],
+    "copyContractRef": "copy:e0ab8f906dba93f5452f38ddd1e9fc912f5c074671f0fd1dd2956e02de651ba6",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-29"
+  },
+  {
+    "path": "/contact/",
+    "contentKey": "contact",
+    "title": "Contact Audio Drift Calculator",
+    "description": "Report a timing discrepancy, suggest an improvement or ask about your message data.",
+    "index": false,
+    "canonical": "/contact/",
+    "navLabel": "Contact",
+    "role": "contact",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "noindex",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/contact/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "bf5960afc98b6ca6c31c8703073b2a7d0e5bd8f661adc6471a4c1f97243ed15a",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:332a3b1f27cfd7d2206bed75c217083f51cab9ff8c2e5c02d2547f38d63092c6",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-29"
+  },
+  {
+    "path": "/audio-drift-calculator-formula/",
+    "contentKey": "audio-drift-calculator-formula",
+    "title": "Audio Drift Calculator Formula – Calculate Sync by Hand",
+    "description": "Use the Audio Drift Calculator formula to cancel a starting offset, calculate signed tempo change and check the corrected length before export.",
+    "index": true,
+    "canonical": "/audio-drift-calculator-formula/",
+    "navLabel": "Drift Formula",
+    "role": "guide",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/audio-drift-calculator-formula/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "eac7c2b10ea0459cbffd53d59c4d53dc26658df0c04b9d0f4c065e62c567aa67",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:dd68e8357071f97b78b91f7af0c1f1f4350051389141c80952a49e44ef8034c6",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-29"
+  },
+  {
+    "path": "/privacy/",
+    "contentKey": "privacy",
+    "title": "Privacy Policy | Audio Drift Calculator",
+    "description": "How timing inputs and contact messages are handled and how to request access or deletion.",
+    "index": false,
+    "canonical": "/privacy/",
+    "navLabel": "Privacy",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/privacy/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "d8818019ab6f28b6a325e0c6427d50c7bbcc84fb615c5e489a434828a240dd0f",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:58903ef7216eba9f37cf2fd2ceed8e45a9274cf43b43bff11f757353d72e689d",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-29"
+  },
+  {
+    "path": "/terms/",
+    "contentKey": "terms",
+    "title": "Terms of Use | Audio Drift Calculator",
+    "description": "Conditions for using the calculator and checking timing estimates before editing recordings.",
+    "index": false,
+    "canonical": "/terms/",
+    "navLabel": "Terms",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/terms/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "fc02892c477769b90087475b70dc3e87abd550e5b4e9d6a34cdd1b1155977493",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:538ce29b714f95479f312b3814272c1c31bcd5d3c3cebeb720471d734c49137e",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-29"
+  },
+  {
+    "path": "/cookies/",
+    "contentKey": "cookies",
+    "title": "Cookie Notice | Audio Drift Calculator",
+    "description": "Which cookies the site allows and how to remove site data in your browser.",
+    "index": false,
+    "canonical": "/cookies/",
+    "navLabel": "Cookie Notice",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/cookies/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "244d0ebff1e74202ca51713f9a55e18247ba591e57c14db407955a3126a394da",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:db049c4d19caf4e9cd4385d64c1f07a8543fd90f6f40d548da3c7b0c18299b70",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-29"
+  },
+  {
+    "path": "/fix-audio-drift-ffmpeg/",
+    "contentKey": "fix-audio-drift-ffmpeg",
+    "title": "Fix Audio Sync Drift: FFmpeg to Audacity | Audio Drift Calculator",
+    "description": "Fix audio sync drift in Audacity: check the midpoint, convert a tempo factor to a signed percentage, then compare the export with your reference track.",
+    "index": true,
+    "canonical": "/fix-audio-drift-ffmpeg/",
+    "navLabel": "FFmpeg fix",
+    "role": "guide",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/fix-audio-drift-ffmpeg/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "553857c048d6f6d88478bf719f9ac48233126b38bbe3bcbd525d6138a28d7e4b",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:4a28a0089f9f75fbffc8cc9a419965ace0ff50d9c9841f076542ccfd54123247",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-29"
+  }
+],
   "nav": [
-    {
-      "label": "Audio Drift Calculator",
-      "href": "/"
-    }
-  ],
-  "navGroups": [],
+  {
+    "label": "Audio Drift Calculator",
+    "href": "/"
+  },
+  {
+    "label": "Drift Formula",
+    "href": "/audio-drift-calculator-formula/"
+  },
+  {
+    "label": "Contact",
+    "href": "/contact/"
+  },
+  {
+    "label": "FFmpeg fix",
+    "href": "/fix-audio-drift-ffmpeg/"
+  }
+],
+  "navGroups": [
+  {
+    "label": "Guides",
+    "items": [
+      {
+        "label": "Drift Formula",
+        "href": "/audio-drift-calculator-formula/"
+      },
+      {
+        "label": "FFmpeg fix",
+        "href": "/fix-audio-drift-ffmpeg/"
+      }
+    ]
+  }
+],
   "navMore": [],
   "design": {
-    "background": "#101b22",
-    "surface": "#18262f",
-    "text": "#e8eff3",
-    "accent": "#e8574c",
-    "font": "system-ui, sans-serif"
-  },
+  "background": "#49dad4",
+  "surface": "#edfffd",
+  "text": "#082f35",
+  "accent": "#004850",
+  "font": "system-ui, sans-serif"
+},
   "visual": {
-    "layoutArchetype": "One dark bench stage for the tool, then a stepped-surface re",
-    "navigationModel": "Thin header: square drift-peak mark and wordmark left, 'Calc",
-    "heroComposition": "One compact title line that reads as the tool's name, then t",
-    "radiusFamily": "Tool card 14px, controls and buttons 10px, command wells 10p",
-    "buttonGeometry": "48px tall, 22px side padding, 10px radius; one signal-red fi",
-    "surfaceTreatment": "Lightness steps on the slate ground: page ground, one step u",
-    "backgroundTexture": "None: flat planes only; the drift wedge SVG inside the resul",
-    "dataDisplay": "Answers as big labelled figures in tabular numerals; the ref",
-    "iconLanguage": "Almost none: the drift-peak brand mark, a copy icon, and cla",
-    "sectionSequence": [
-      "tool",
-      "how-to-measure",
-      "formula",
-      "ffmpeg-next-step",
-      "faq",
-      "closing-action-back-to-the-tool"
-    ],
-    "density": "comfortable",
-    "motion": "subtle",
-    "motionMotifs": [
-      "the drift wedge's two clap markers ease 200ms to their new p",
-      "the result figures swap with a 150ms fade",
-      "the copy button flips to 'Copied' for 1.5s then back"
-    ],
-    "typeScale": 1.5,
-    "headingWeight": 600,
-    "headingCase": "none",
-    "contentMeasure": 72,
-    "maxWidth": 1200,
-    "colors": {
-      "background": "#101b22",
-      "surface": "#18262f",
-      "text": "#e8eff3",
-      "accent": "#e8574c",
-      "secondary": "#8fb3c7",
-      "gradient": {
-        "angle": 165,
-        "from": "#2a2227",
-        "to": "#512d2f"
-      },
-      "font": "'Wix Madefor Text',system-ui,sans-serif",
-      "headingFont": "'Wix Madefor Display','Wix Madefor Text',system-ui,sans-serif"
+  "navigationModel": "",
+  "radiusFamily": "",
+  "buttonGeometry": "",
+  "surfaceTreatment": "",
+  "dataDisplay": "",
+  "sectionSequence": [],
+  "density": "comfortable",
+  "motion": "subtle",
+  "motionMotifs": [
+    ""
+  ],
+  "typeScale": 1.25,
+  "headingWeight": 700,
+  "headingCase": "none",
+  "contentMeasure": 80,
+  "maxWidth": 1200,
+  "colors": {
+    "background": "#49dad4",
+    "surface": "#edfffd",
+    "text": "#082f35",
+    "accent": "#004850",
+    "secondary": "#cbf6f2",
+    "gradient": {
+      "angle": 165,
+      "from": "#40c8c4",
+      "to": "#33aeac"
     },
-    "variantDefaults": {
-      "hero": "One compact title line on the slate ground; no eyebrow, no b",
-      "tool": "One wide slate card: mode tabs top, number fields in a 2-up",
-      "cards": "Plain note blocks on a tone step: title 17px semibold, body",
-      "faq": "Question 17px semibold, answer directly under at 15px, 28px",
-      "footer": "One step deeper slate band: mark and wordmark left, link gro",
-      "table": "Header 14px quiet colour, tabular figures, hairline row line",
-      "primary": "Solid signal red #E8574C, ink label #1A0A08, 48px tall, 22px",
-      "notready": "Primary keeps its signal-red fill and shape at 45% opacity w",
-      "secondary": "Quiet underlined text link in steel #8FB3C7, hover to full t",
-      "uploadArea": "No upload area: this tool takes no file, only typed measurem",
-      "select": "appearance:none dropdown, same well and edge as the input, w",
-      "slider": "No slider: every setting is a number input; if one is ever a"
-    },
-    "aestheticDirection": "editor bay: dark timeline ground, signal-red clap accents",
-    "customDialect": {
-      "space": {
-        "related": 1,
-        "group": 1.15,
-        "section": 1.2
-      },
-      "displayFloorBoost": 1.05,
-      "textureOpacity": 0,
-      "motion": {
-        "duration": 0.8,
-        "distance": 0.8,
-        "ease": "cubic-bezier(0.3,0,0.2,1)"
-      }
-    },
-    "firstScreenBrief": "",
-    "brandVoice": {
-      "headline": "Back on picture by the end of the take.",
-      "lede": "Measure two clap offsets and get the exact retime, shift or resample ratio, with the command ready to copy."
-    },
-    "signatureObject": "",
-    "subjectInventory": []
+    "font": "'Public Sans', sans-serif",
+    "headingFont": "'Barlow Condensed', sans-serif"
   },
+  "variantDefaults": {
+    "primary": "",
+    "secondary": "",
+    "notready": "",
+    "input": "",
+    "select": "",
+    "slider": "",
+    "uploadArea": "",
+    "tool": "",
+    "actions": "",
+    "footer": ""
+  },
+  "aestheticDirection": "",
+  "customDialect": {
+    "space": {
+      "related": 0.9,
+      "group": 1,
+      "section": 1
+    },
+    "textureOpacity": 0
+  },
+  "firstScreenBrief": "",
+  "brandVoice": {
+    "headline": "Measure two shared sounds",
+    "lede": "Audio Drift Calculator estimates a speed correction from two timing offsets for free in your browser."
+  },
+  "signatureObject": "",
+  "subjectInventory": []
+},
   "composition": {
+  "root": {
+    "type": "shell",
+    "children": [
+      {
+        "type": "nav"
+      },
+      {
+        "type": "hero"
+      },
+      {
+        "type": "tool",
+        "variant": "双拍差式接总速率，时长倒数次读",
+        "source": "calculator",
+        "capability": "drift"
+      },
+      {
+        "type": "steps",
+        "source": "interpretation"
+      },
+      {
+        "type": "group",
+        "children": [
+          {
+            "type": "prose",
+            "source": "limits"
+          },
+          {
+            "type": "actions",
+            "source": "return"
+          }
+        ]
+      },
+      {
+        "type": "footer"
+      }
+    ]
+  }
+},
+  "routeCompositions": {
+  "/contact/": {
     "root": {
       "type": "shell",
       "children": [
@@ -299,61 +362,19 @@
           "type": "nav"
         },
         {
-          "type": "hero",
-          "variant": "one compact title line only, nothing above the tool",
-          "emphasis": "lead"
-        },
-        {
-          "type": "tool",
-          "variant": "wide bench card on the dark ground: three mode tabs, hint-be",
-          "label": "Audio Drift Calculator",
-          "capability": "drift-fix"
-        },
-        {
-          "type": "row",
-          "children": [
-            {
-              "type": "group",
-              "span": 7,
-              "children": [
-                {
-                  "type": "steps",
-                  "variant": "plain numbered steps at text size, no circles",
-                  "source": "how-to-measure"
-                }
-              ]
-            },
-            {
-              "type": "group",
-              "span": 5,
-              "children": [
-                {
-                  "type": "cards",
-                  "variant": "plain formula cards, each expression set large in tabular fi",
-                  "source": "formula"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "group",
-          "children": [
-            {
-              "type": "steps",
-              "variant": "steps with the command line set in monospace inside a quiet",
-              "source": "ffmpeg-next-step"
-            }
-          ]
-        },
-        {
-          "type": "faq",
-          "variant": "question 17px semibold, answer directly under, no divider li",
-          "source": "faq"
+          "type": "hero"
         },
         {
           "type": "actions",
-          "variant": "one closing line and one signal-red button saying the tool's"
+          "variant": "原生联系表单 data-shipsite-contact 与发送状态"
+        },
+        {
+          "type": "prose",
+          "source": "results"
+        },
+        {
+          "type": "prose",
+          "source": "privacy"
         },
         {
           "type": "footer"
@@ -361,574 +382,345 @@
       ]
     }
   },
-  "routeCompositions": {
-    "/contact/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "hero",
-            "variant": "one title line and one lede",
-            "emphasis": "lead"
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "group",
-                "span": 6,
-                "children": [
-                  {
-                    "type": "cards",
-                    "variant": "plain note cards, no icons",
-                    "source": "what-to-write"
-                  }
-                ]
-              },
-              {
-                "type": "group",
-                "span": 6,
-                "children": [
-                  {
-                    "type": "prose",
-                    "variant": "reading column with one link back to the home tool",
-                    "source": "limits"
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/privacy/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "hero",
-            "variant": "one title line and one lede",
-            "emphasis": "lead"
-          },
-          {
-            "type": "group",
-            "variant": "centred reading column in the site's type and palette",
-            "children": [
-              {
-                "type": "prose",
-                "source": "what-we-collect"
-              },
-              {
-                "type": "prose",
-                "source": "how-the-tool-works"
-              },
-              {
-                "type": "prose",
-                "source": "local-storage"
-              },
-              {
-                "type": "prose",
-                "source": "analytics-and-ads"
-              },
-              {
-                "type": "prose",
-                "source": "questions"
-              }
-            ]
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/terms/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "hero",
-            "variant": "one title line and one lede",
-            "emphasis": "lead"
-          },
-          {
-            "type": "group",
-            "variant": "centred reading column in the site's type and palette",
-            "children": [
-              {
-                "type": "prose",
-                "source": "what-the-tool-does"
-              },
-              {
-                "type": "prose",
-                "source": "results-are-estimates"
-              },
-              {
-                "type": "prose",
-                "source": "no-warranty"
-              },
-              {
-                "type": "prose",
-                "source": "limitation-of-liability"
-              },
-              {
-                "type": "prose",
-                "source": "acceptable-use"
-              },
-              {
-                "type": "prose",
-                "source": "who-runs-this-site"
-              },
-              {
-                "type": "prose",
-                "source": "changes"
-              }
-            ]
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/cookies/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "hero",
-            "variant": "one title line and one lede",
-            "emphasis": "lead"
-          },
-          {
-            "type": "group",
-            "variant": "centred reading column in the site's type and palette",
-            "children": [
-              {
-                "type": "prose",
-                "source": "no-tracking-cookies"
-              },
-              {
-                "type": "prose",
-                "source": "what-your-browser-stores"
-              },
-              {
-                "type": "prose",
-                "source": "clearing-storage"
-              },
-              {
-                "type": "prose",
-                "source": "changes-to-this-notice"
-              }
-            ]
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "hero",
-            "variant": "one compact title line only, nothing above the tool",
-            "emphasis": "lead"
-          },
-          {
-            "type": "tool",
-            "variant": "wide bench card on the dark ground: three mode tabs, hint-be",
-            "label": "Audio Drift Calculator",
-            "capability": "drift-fix"
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "group",
-                "span": 7,
-                "children": [
-                  {
-                    "type": "steps",
-                    "variant": "plain numbered steps at text size, no circles",
-                    "source": "how-to-measure"
-                  }
-                ]
-              },
-              {
-                "type": "group",
-                "span": 5,
-                "children": [
-                  {
-                    "type": "cards",
-                    "variant": "plain formula cards, each expression set large in tabular fi",
-                    "source": "formula"
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "type": "group",
-            "children": [
-              {
-                "type": "steps",
-                "variant": "steps with the command line set in monospace inside a quiet",
-                "source": "ffmpeg-next-step"
-              }
-            ]
-          },
-          {
-            "type": "faq",
-            "variant": "question 17px semibold, answer directly under, no divider li",
-            "source": "faq"
-          },
-          {
-            "type": "actions",
-            "variant": "one closing line and one signal-red button saying the tool's"
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
+  "/audio-drift-calculator-formula/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero"
+        },
+        {
+          "type": "steps",
+          "source": "measure"
+        },
+        {
+          "type": "table",
+          "source": "length"
+        },
+        {
+          "type": "prose",
+          "source": "export"
+        },
+        {
+          "type": "footer"
+        }
+      ]
     }
   },
+  "/fix-audio-drift-ffmpeg/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero"
+        },
+        {
+          "type": "steps",
+          "source": "measure"
+        },
+        {
+          "type": "steps",
+          "source": "convert"
+        },
+        {
+          "type": "steps",
+          "source": "apply"
+        },
+        {
+          "type": "media",
+          "source": "apply"
+        },
+        {
+          "type": "steps",
+          "source": "verify"
+        },
+        {
+          "type": "faq"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/privacy/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero"
+        },
+        {
+          "type": "prose",
+          "source": "retention"
+        },
+        {
+          "type": "prose",
+          "source": "messages"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/terms/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero"
+        },
+        {
+          "type": "prose",
+          "source": "use"
+        },
+        {
+          "type": "prose",
+          "source": "risk"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/cookies/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero"
+        },
+        {
+          "type": "prose",
+          "source": "consent"
+        },
+        {
+          "type": "prose",
+          "source": "clear"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero"
+        },
+        {
+          "type": "tool",
+          "variant": "双拍差式接总速率，时长倒数次读",
+          "source": "calculator",
+          "capability": "drift"
+        },
+        {
+          "type": "steps",
+          "source": "interpretation"
+        },
+        {
+          "type": "group",
+          "children": [
+            {
+              "type": "prose",
+              "source": "limits"
+            },
+            {
+              "type": "actions",
+              "source": "return"
+            }
+          ]
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  }
+},
   "capabilities": [
-    {
-      "id": "drift-fix",
-      "title": "Two-clap drift correction",
-      "summary": "From the offsets measured at a start clap and an end clap and the minutes between them, compute the retime percentage that pulls the audio back onto picture.",
-      "operation": "formula",
-      "params": {
-        "expression": "100 + (end_offset_ms - start_offset_ms) / (minutes * 60000) * 100",
-        "precision": 4,
-        "unit": "%"
-      },
-      "execution": "client",
-      "privacy": "in-browser",
-      "privacyNote": "Everything computes in the visitor's browser; no value is uploaded.",
-      "inputs": [
-        {
-          "id": "start_offset_ms",
-          "kind": "number",
-          "label": "Offset at first clap (ms)",
-          "required": true
-        },
-        {
-          "id": "end_offset_ms",
-          "kind": "number",
-          "label": "Offset at last clap (ms)",
-          "required": true
-        },
-        {
-          "id": "minutes",
-          "kind": "number",
-          "label": "Minutes between claps",
-          "required": true
-        }
-      ],
-      "outputs": [
-        {
-          "kind": "value",
-          "label": "Retime percentage"
-        },
-        {
-          "kind": "text",
-          "label": "Copy-ready atempo command"
-        }
-      ],
-      "states": {
-        "idle": "Fields hold the worked example (720 ms drift over 30 minutes) and the well shows",
-        "working": "Not applicable: arithmetic completes instantly on every keystroke.",
-        "success": "Big retime figure, drift per minute, direction word, wedge diagram and command r",
-        "error": "A non-numeric or missing field gets a red hint by its own field; the well keeps its last valid result and shows what is",
-        "empty": "Not reachable while the example defaults hold; a visitor who clears a field sees the not-ready state naming what is miss"
-      },
-      "validation": [
-        {
-          "id": "minutes-nonzero",
-          "rule": "minutes 0",
-          "message": "Enter the minutes between the two claps."
-        }
-      ],
-      "limits": {
-        "maxInputBytes": 1024,
-        "notes": "Pure in-browser arithmetic; values within ±10^9 accepted."
-      },
-      "telemetry": [
-        "task-start",
-        "task-complete",
-        "export"
-      ]
+  {
+    "id": "drift",
+    "title": "Audio Drift Calculator",
+    "summary": "Estimate total speed from two signed offsets.",
+    "operation": "formula",
+    "params": {
+      "expression": "100 * (1 + (last_ms - first_ms) / (minutes * 60000))",
+      "precision": 6,
+      "unit": "%"
     },
-    {
-      "id": "fixed-offset",
-      "title": "Fixed offset shift",
-      "summary": "From one measured offset, return the single track shift in milliseconds, frames and direction.",
-      "operation": "formula",
-      "params": {
-        "expression": "offset_ms",
-        "precision": 2,
-        "unit": "ms"
+    "execution": "client",
+    "privacy": "in-browser",
+    "privacyNote": "Calculated in your browser.",
+    "inputs": [
+      {
+        "id": "first_ms",
+        "kind": "number",
+        "label": "First offset (ms)",
+        "required": true
       },
-      "execution": "client",
-      "privacy": "in-browser",
-      "privacyNote": "Computed in the browser.",
-      "inputs": [
-        {
-          "id": "offset_ms",
-          "kind": "number",
-          "label": "Measured offset (ms)",
-          "required": true
-        }
-      ],
-      "outputs": [
-        {
-          "kind": "value",
-          "label": "Track shift"
-        }
-      ],
-      "states": {
-        "idle": "Example offset pre-filled with its computed shift.",
-        "working": "Instant.",
-        "success": "Shift figure with direction updates live.",
-        "error": "Field hint names the problem.",
-        "empty": "Not-ready state names the missing field."
+      {
+        "id": "last_ms",
+        "kind": "number",
+        "label": "Last offset (ms)",
+        "required": true
       },
-      "validation": [
-        {
-          "id": "offset-required",
-          "rule": "offset_ms is a number",
-          "message": "Enter the offset you measured."
-        }
-      ],
-      "limits": {
-        "maxInputBytes": 1024,
-        "notes": "No range limit; the sign sets direction."
-      },
-      "telemetry": [
-        "task-start",
-        "task-complete",
-        "export"
-      ]
-    },
-    {
-      "id": "clock-ppm",
-      "title": "Clock mismatch (ppm)",
-      "summary": "From a clock difference in ppm and the take length, return drift per minute, total drift and the resample ratio that removes it.",
-      "operation": "formula",
-      "params": {
-        "expression": "ppm_diff * minutes * 60 / 1000",
-        "precision": 2,
-        "unit": "ms"
-      },
-      "execution": "client",
-      "privacy": "in-browser",
-      "privacyNote": "Computed in the browser.",
-      "inputs": [
-        {
-          "id": "ppm_diff",
-          "kind": "number",
-          "label": "Clock difference (ppm)",
-          "required": true
-        },
-        {
-          "id": "minutes",
-          "kind": "number",
-          "label": "Take length (minutes)",
-          "required": true
-        }
-      ],
-      "outputs": [
-        {
-          "kind": "value",
-          "label": "Total drift (ms)"
-        }
-      ],
-      "states": {
-        "idle": "1,000 ppm over 60 minutes pre-filled: 3,600 ms.",
-        "working": "Instant.",
-        "success": "Drift per minute, total drift and resample ratio update live.",
-        "error": "Field hint names the problem.",
-        "empty": "Not-ready state names the missing field."
-      },
-      "validation": [
-        {
-          "id": "minutes-positive",
-          "rule": "minutes 0",
-          "message": "Enter the take length in minutes."
-        }
-      ],
-      "limits": {
-        "maxInputBytes": 1024,
-        "notes": "ppm_diff of 0 yields a zero-drift result, shown as such."
-      },
-      "telemetry": [
-        "task-start",
-        "task-complete",
-        "export"
-      ]
-    }
-  ],
-  "toolSpecs": [],
-  "runtimeRequirements": {
-    "requiresCapability": true,
-    "requiredCapabilityOperations": [
-      "formula"
+      {
+        "id": "minutes",
+        "kind": "number",
+        "label": "Reference interval (min)",
+        "required": true
+      }
     ],
-    "requiresAuth": false,
-    "requiresBilling": false
-  },
+    "outputs": [
+      {
+        "kind": "value",
+        "label": "Total speed"
+      }
+    ],
+    "states": {
+      "idle": "Calculate my drift",
+      "working": "Calculating…",
+      "success": "Total speed",
+      "error": "Check the interval.",
+      "empty": "Enter both offsets and minutes"
+    },
+    "validation": [
+      {
+        "id": "minutes",
+        "rule": "Finite inputs and positive reference and recorded spans",
+        "message": "Both spans must be greater than zero."
+      }
+    ],
+    "limits": {
+      "maxInputBytes": 1024,
+      "notes": "Finite numbers only"
+    },
+    "telemetry": [
+      "drift-run"
+    ]
+  }
+],
+  "toolSpecs": [],
+  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":["formula"],"requiresAuth":false,"requiresBilling":false},
   "publicSalesAllowed": false,
-  "runtimePrivacy": {
-    "analytics": "aggregate",
-    "requiresConsent": false
-  },
-  "demandSelectionHash": "4b6e18c30f45a6507f38ffd66fe4657171b07a7243b9d2d92fb45081b51081c8",
+  "freeFirstLaunch": null,
+  "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
+  "demandSelectionHash": "5ea205f810f69d4a4bd91a62715f7b85851d1a4f53505e681930328c3ca34d1e",
   "assetPlan": [
-    {
-      "path": "/images/entities/pair-48000-48048.svg",
-      "subject": "48 kHz vs 48.048 kHz",
-      "purpose": "",
-      "alt": "48 kHz vs 48.048 kHz",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "pair-48000-48048",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/pair-48048-48000.svg",
-      "subject": "48.048 kHz vs 48 kHz",
-      "purpose": "",
-      "alt": "48.048 kHz vs 48 kHz",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "pair-48048-48000",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/pair-23976-24.svg",
-      "subject": "23.976 fps vs 24 fps",
-      "purpose": "",
-      "alt": "23.976 fps vs 24 fps",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "pair-23976-24",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    }
-  ],
-  "recipeCss": ":root{--background:#101B22;--surface:#18262F;--surface-alt:#20303A;--text:#E8EFF3;--text-quiet:#A9BCC7;--accent:#E8574C;--on-accent:#1A0A08;--secondary:#8FB3C7;--line:#2C3E49;--radius:14px;--radius-control:10px;}html{background:var(--background);}body{background:var(--background);color:var(--text);font-family:'Wix Madefor Text',system-ui,sans-serif;line-height:1.65;}h1,h2,h3,.ss-display{font-family:'Wix Madefor Display','Wix Madefor Text',sans-serif;font-weight:600;letter-spacing:-0.015em;}a{color:var(--secondary);text-decoration:underline;text-underline-offset:2px;}a:hover{color:var(--text);}.ss-tool{background:var(--surface);border-radius:var(--radius);}.ss-tool-more summary{color:var(--text-quiet);}.ss-primary{background:var(--accent);color:var(--on-accent);border-radius:var(--radius-control);font-weight:600;}.ss-primary:hover{background:#F0655A;}.ss-primary:active{background:#D2483E;}.ss-primary[aria-disabled='true']{background:var(--accent);opacity:.45;cursor:not-allowed;}.ss-secondary{background:transparent;color:var(--text);border:1.5px solid var(--line);border-radius:var(--radius-control);}.ss-secondary:hover{border-color:var(--secondary);}input,select,textarea{background:var(--surface-alt);color:var(--text);border:1.5px solid var(--line);border-radius:var(--radius-control);}input:hover,select:hover,textarea:hover{border-color:var(--secondary);}input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--secondary);outline-offset:2px;}input:disabled,button:disabled{opacity:.45;cursor:not-allowed;}.field-hint{color:var(--text-quiet);}.field-error{color:var(--accent);}.figure-quiet{color:var(--text-quiet);font-variant-numeric:tabular-nums;}.result-figure{font-family:'Wix Madefor Display',sans-serif;font-variant-numeric:tabular-nums;}.mono-command{font-family:ui-monospace,'SFMono-Regular',Menlo,monospace;background:var(--surface-alt);border-radius:var(--radius-control);}@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;}}",
+  {
+    "path": "/images/entities/tempo.svg",
+    "subject": "Change Tempo",
+    "purpose": "",
+    "alt": "Change Tempo",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "tempo",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/speed.svg",
+    "subject": "Change Speed and Pitch",
+    "purpose": "",
+    "alt": "Change Speed and Pitch",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "speed",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  }
+],
+  "recipeCss": ":root{--background:#49DAD4;--text:#082F35;--surface:#EDFFFD;--surface-alt:#CBF6F2;--accent:#004850;--on-accent:#FFFFFF;--line:#46797B;--radius:6px}body{background:var(--background);color:var(--text);font-family:'Public Sans',sans-serif;line-height:1.55}h1,h2,h3,output{font-family:'Barlow Condensed',sans-serif;font-weight:700}.ss-tool{background:var(--surface);border-radius:18px}input,textarea{background:white;color:var(--text);border:2px solid var(--line);border-radius:6px;font-variant-numeric:tabular-nums}input:hover,textarea:hover{border-color:var(--text)}.ss-primary{background:var(--accent);color:white;border-radius:6px}.ss-primary:hover{background:#00363B}.ss-primary:active{background:#002529;transform:translateY(2px)}:disabled,[aria-disabled=true]{opacity:.56}:focus-visible{outline:3px solid #082F35;outline-offset:3px}a:hover,.ss-secondary:hover{background:#082F35;color:white}output{font-variant-numeric:tabular-nums;overflow-wrap:anywhere}",
+  "qualityData": {"cloudUploads":false,"retentionDays":0,"donation":false},
   "qualityContractVersion": "site-factory-v2.1@2.1.0",
   "runtimeCapabilityTruth": {
-    "executableCapabilityIds": [
-      "drift-fix",
-      "fixed-offset",
-      "clock-ppm"
-    ],
-    "authE2E": false,
-    "billingE2E": false,
-    "backendMode": "WORKER_REQUIRED"
-  },
-  "fontLinks": [
-    "https://fonts.googleapis.com/css2?family=Wix+Madefor+Text:wght@400;700&display=swap",
-    "https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@400;700&display=swap"
+  "executableCapabilityIds": [
+    "drift"
   ],
+  "authE2E": false,
+  "billingE2E": false,
+  "backendMode": "WORKER_REQUIRED"
+},
+  "fontLinks": ["https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;700&display=swap","https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;700&display=swap"],
   "ogImage": null,
   "brandLogo": "/brand/logo.svg",
   "footerGroups": [
-    {
-      "title": "Tool",
-      "links": [
-        {
-          "label": "Audio Drift Calculator",
-          "href": "/"
-        }
-      ]
-    },
-    {
-      "title": "Guides",
-      "links": [
-        {
-          "label": "Audio Drift Formula",
-          "href": "/audio-drift-calculator-formula/"
-        },
-        {
-          "label": "FFmpeg fix",
-          "href": "/fix-audio-drift-ffmpeg/"
-        }
-      ]
-    },
-    {
-      "title": "Site",
-      "links": [
-        {
-          "label": "Contact",
-          "href": "/contact/"
-        },
-        {
-          "label": "Privacy Policy",
-          "href": "/privacy/"
-        },
-        {
-          "label": "Terms of Use",
-          "href": "/terms/"
-        },
-        {
-          "label": "Cookie Notice",
-          "href": "/cookies/"
-        }
-      ]
-    }
-  ],
-  "footerNote": "Audio Drift Calculator is an independent site run by its owner. Results are an aid to your own measurements — always verify the correction against your footage before you commit it.",
-  "attribution": false,
-  "analyticsTags": {
-    "ga4": "G-N5FCV7QJVY"
+  {
+    "title": "Timing",
+    "links": [
+      {
+        "label": "Audio Drift Calculator",
+        "href": "/"
+      },
+      {
+        "label": "Drift Formula",
+        "href": "/audio-drift-calculator-formula/"
+      },
+      {
+        "label": "FFmpeg fix",
+        "href": "/fix-audio-drift-ffmpeg/"
+      },
+      {
+        "label": "Contact",
+        "href": "/contact/"
+      }
+    ]
   },
-  "googleSiteVerification": "j8t5ABS_l9K9x-pMo-Ov2EqVO4ubo5kzqg44fu2TrPU"
+  {
+    "title": "Policies",
+    "links": [
+      {
+        "label": "Privacy",
+        "href": "/privacy/"
+      },
+      {
+        "label": "Terms",
+        "href": "/terms/"
+      },
+      {
+        "label": "Cookie Notice",
+        "href": "/cookies/"
+      }
+    ]
+  }
+],
+  "footerNote": "Independent of Audacity and FFmpeg. Check timing estimates on a copy."
 }
