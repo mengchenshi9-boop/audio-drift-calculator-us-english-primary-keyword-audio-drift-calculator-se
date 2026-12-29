@@ -157,6 +157,7 @@ export default function DriftCalculator({ strings, id }: { strings: Strings; id:
         type="button"
         data-jtbd-action="Two-clap drift correction"
         className="adc-calculate"
+        aria-disabled={!ready}
         onClick={run}
       >
         {strings.calculate}

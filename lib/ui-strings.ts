@@ -82,7 +82,7 @@ export type UiStrings = {
 
 const en: UiStrings = {
   chrome: {
-    skip: "Skip to the calculator",
+    skip: "Skip to main content",
     menu: "Menu",
     contact: "Contact",
     home: "Audio Drift Calculator",
