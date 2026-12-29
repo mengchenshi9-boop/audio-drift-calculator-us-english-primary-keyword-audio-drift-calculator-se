@@ -51,22 +51,9 @@ export default function HomePage({ content, config }: NativeRouteProps) {
 
   const renderSection = (section: SectionLike) => {
     const items: readonly Point[] = section.steps ?? section.items ?? [];
-    if (section.id === "formula") {
-      return (
-        <Section key={section.id} id={section.id} title={section.title}>
-          {section.body ? <RichText text={section.body} id={section.id} /> : null}
-          <p><a href="/audio-drift-calculator-formula/">Audio drift calculator formula guide</a></p>
-          <details className="ss-faq-item">
-            <summary>Formulas and worked example</summary>
-            <Points items={items} />
-            {section.table ? <DocTable table={section.table} id={section.id} /> : null}
-          </details>
-        </Section>
-      );
-    }
     return (
-      <Section key={section.id} id={section.id} title={section.title} lead={section.lead} aside={section.id === "how-to-measure" ? <OffsetFigure /> : undefined}>
-        {section.body ? <RichText text={section.body} id={section.id} /> : null}
+      <Section key={section.id} id={section.id === "calculator" ? "measurement" : section.id} title={section.title} lead={section.lead} aside={section.id === "how-to-measure" ? <OffsetFigure /> : undefined}>
+        {section.id === "return" ? <a className="ss-primary" href="#calculator">{section.body?.split("]")[0].slice(1)}</a> : section.body ? <RichText text={section.body} id={section.id} /> : null}
         {items.length ? <Points items={items} ordered={Boolean(section.steps)} /> : null}
         {section.faq?.length ? <Faq items={section.faq} /> : null}
         {section.table ? <DocTable table={section.table} id={section.id} /> : null}
@@ -74,72 +61,14 @@ export default function HomePage({ content, config }: NativeRouteProps) {
     );
   };
 
-  const toolSection = sections.find((section) => section.id === "tool");
-  const lastChecked = sections
-    .map((s) => s.lastCheckedAt ?? s.table?.lastCheckedAt ?? "")
-    .filter(Boolean)
-    .sort()
-    .at(-1);
-  const rest = sections.filter((section) => section.id !== "tool");
-
-  return (
-    <>
-      <SiteHeader config={config} />
-      <main id="main">
-      <HeroTool
-        id="tool"
-        title={content.h1}
-        lead={
-          <>
-            <RichText text={content.heroText ?? ""} id="hero" />
-            <p className="ss-hero-ctas">
-              <a className="ss-primary" href="#tool">{(content.ctas ?? [])[0]?.label}</a>
-            </p>
-          </>
-        }
-      >
-        <DriftCalculator strings={strings.tool} id="tool" />
+  return <>
+    <SiteHeader config={config} />
+    <main id="main">
+      <HeroTool id="tool" title={content.h1} lead={<RichText text={content.heroText ?? ""} id="hero" />}>
+        <DriftCalculator strings={strings.tool} id="calculator" />
       </HeroTool>
-
-      {/* The copy's "tool" section renders after the calculator itself: the
-          tool owns the first screen (id "tool"), its explanatory section
-          follows under its own anchor so ids stay unique. */}
-      {toolSection ? (
-        <Section
-          id="drift-fixes"
-          title={toolSection.title}
-          aside={
-            <figure className="adc-figure" aria-label="The site's three example clock pairs, drawn as offset pair icons">
-              <img src="/images/entities/pair-48000-48048.svg" alt="" width={220} height={80} loading="lazy" />
-              <img src="/images/entities/pair-48048-48000.svg" alt="" width={220} height={80} loading="lazy" />
-              <img src="/images/entities/pair-23976-24.svg" alt="" width={220} height={80} loading="lazy" />
-              <figcaption className="adc-figure-caption">The clock pairs in the table below, drawn as offset pairs.</figcaption>
-            </figure>
-          }
-        >
-          {toolSection.body ? <RichText text={toolSection.body} id={toolSection.id} /> : null}
-          {toolSection.items?.length ? <Points items={toolSection.items} /> : null}
-          {toolSection.table ? <DocTable table={toolSection.table} id={toolSection.id} /> : null}
-        </Section>
-      ) : null}
-
-      {rest.map(renderSection)}
-
-      {lastChecked ? (
-        <p className="adc-last-checked">Page last updated: {lastChecked}</p>
-      ) : null}
-      <Closing
-        id="closing"
-        title={(content.ctas ?? [])[0]?.label}
-        line={strings.tool.closingNote}
-        action={
-          <a className="ss-primary" href="#tool">
-            {(content.ctas ?? [])[0]?.label}
-          </a>
-        }
-      />
-      </main>
-      <SiteFooter config={config} />
-    </>
-  );
+      {sections.map(renderSection)}
+    </main>
+    <SiteFooter config={config} />
+  </>;
 }

@@ -57,7 +57,8 @@ export function DocTable({ table, id }: { table: { caption?: string; columns: st
   );
 }
 
-export type DocSection = { id: string; title: string; body: string; table?: { caption?: string; columns: string[]; rows: { cells: string[] }[] } };
+type Passage = { title: string; body: string };
+export type DocSection = { steps?: readonly Passage[]; items?: readonly Passage[]; id: string; title: string; body: string; table?: { caption?: string; columns: string[]; rows: { cells: string[] }[] } };
 
 /** The document's sections in the order the content lists them. */
 export function DocSections({ sections }: { sections: readonly DocSection[] }) {
@@ -67,6 +68,12 @@ export function DocSections({ sections }: { sections: readonly DocSection[] }) {
         <Fragment key={section.id}>
           <Section id={section.id} title={section.title}>
             <RichText text={section.body} id={section.id} />
+            {section.steps?.length ? <ol className="adc-steps">{section.steps.map((step,i) => <li key={i}>
+              <h3>{step.title}</h3><RichText text={step.body} id={`${section.id}-step-${i}`} />
+            </li>)}</ol> : null}
+            {section.items?.map((item,i) => <div className="adc-case" key={i}>
+              <h3>{item.title}</h3><RichText text={item.body} id={`${section.id}-case-${i}`} />
+            </div>)}
             {section.table ? <DocTable table={section.table} id={section.id} /> : null}
           </Section>
         </Fragment>

@@ -34,6 +34,7 @@ export type UiStrings = {
     reset: string;
     sampleTitle: string;
     sampleAction: string;
+    undoSample: string;
     sampleNote: string;
     retime: string;
     durationMultiplier: string;
@@ -104,12 +105,13 @@ const en: UiStrings = {
     milliseconds: "ms",
     minutesUnit: "min",
     framesUnit: "frames",
-    calculate: "Calculate the retime",
+    calculate: "Calculate my drift",
     calculateNotReady: "Enter every measurement above",
     reset: "Reset",
-    sampleTitle: "Example: two claps 30 minutes apart, the second 720 ms later than the first",
+    sampleTitle: "Sample: 0 ms at the first clap, +720 ms at the second, 30 minutes apart.",
     sampleAction: "Run this example",
-    sampleNote: "Sample measurement, the result below comes from the real calculator.",
+    undoSample: "Restore my measurements",
+    sampleNote: "Playback speed: 100.04%",
     retime: "Playback speed",
     durationMultiplier: "Duration multiplier",
     anchorNote: "Your first offset is not 0: first shift the audio by the first offset to anchor the first clap, then apply the playback speed. A speed change alone cannot remove a nonzero first offset.",
