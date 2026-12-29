@@ -31,8 +31,8 @@ export default function AnalyticsTags() {
         gtag?: (...args: unknown[]) => void;
       };
       w.dataLayer = w.dataLayer || [];
-      w.gtag = function gtag(...args: unknown[]) {
-        w.dataLayer!.push(args);
+      w.gtag = function gtag() {
+        w.dataLayer!.push(arguments);
       };
       w.gtag("js", new Date());
       w.gtag("config", tags.ga4);
@@ -52,8 +52,8 @@ export default function AnalyticsTags() {
       };
       w.clarity =
         w.clarity ||
-        function clarity(...args: unknown[]) {
-          (w.clarity!.q = w.clarity!.q || []).push(args);
+        function clarity() {
+          (w.clarity!.q = w.clarity!.q || []).push(arguments);
         };
       script(`https://www.clarity.ms/tag/${encodeURIComponent(tags.clarity)}`);
     }
